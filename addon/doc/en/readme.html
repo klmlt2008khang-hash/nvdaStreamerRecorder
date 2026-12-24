@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Official Technical Guide &amp; User Manual — NVDA Streamer Video Recorder</title>
+  <style>
+    :root {
+      --primary: #0f3d68;
+      --accent: #0284c7;
+      --stamp: #c81e1e;
+      --surface: #f1f6fb;
+      --border: #cbd5e1;
+      --text: #1e293b;
+      --muted: #475569;
+      --bg: #ffffff;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 11pt;
+      line-height: 1.55;
+      color: var(--text);
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 28px 32px;
+    }
+    .hero-header {
+      background: linear-gradient(135deg, #0b2d4d 0%, #0f3d68 65%, #0284c7 100%);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 18px 22px;
+      margin-bottom: 16px;
+    }
+    .hero-kicker {
+      font-size: 9.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #bae6fd;
+      margin-bottom: 4px;
+    }
+    h1 {
+      font-size: 21pt;
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 0 0 6px 0;
+      color: #ffffff;
+    }
+    .hero-subtitle {
+      font-size: 10.5pt;
+      color: #e2e8f0;
+      margin: 0 0 10px 0;
+    }
+    .founder-strip {
+      background: rgba(255, 255, 255, 0.13);
+      border-inline-start: 4px solid #38bdf8;
+      border-radius: 4px;
+      padding: 8px 12px;
+      font-size: 10pt;
+      color: #ffffff;
+    }
+    h2 {
+      font-size: 14.5pt;
+      font-weight: 700;
+      margin: 18px 0 8px 0;
+      padding-bottom: 4px;
+      border-bottom: 2px solid var(--primary);
+      color: var(--primary);
+    }
+    p { margin: 0 0 8px 0; }
+    ul, ol { margin: 0 0 10px 0; padding-inline-start: 22px; }
+    li { margin-bottom: 4px; }
+    a { color: var(--primary); text-decoration: underline; }
+    code, kbd {
+      font-family: Consolas, "DejaVu Sans Mono", monospace;
+      font-size: 9.8pt;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 5px;
+      color: #0b2d4d;
+    }
+    .callout {
+      background: var(--surface);
+      border-inline-start: 4px solid var(--primary);
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 10px 0;
+    }
+    .callout-title {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 10px 0;
+    }
+    .feature-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      background: #ffffff;
+    }
+    .feature-card-title {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+    }
+    th, td {
+      text-align: start;
+      padding: 7px 10px;
+      font-size: 10pt;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+    }
+    tbody tr:nth-child(even) { background: var(--surface); }
+    .support-box {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border: 1.5px solid #fecaca;
+      border-inline-start: 5px solid var(--stamp);
+      border-radius: 8px;
+      background: #fffafa;
+    }
+    .support-title {
+      font-weight: 800;
+      color: var(--stamp);
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="hero-header">
+      <div class="hero-kicker">Official Technical Documentation &amp; User Guide</div>
+      <h1>NVDA Streamer Video Recorder</h1>
+      <p class="hero-subtitle">Professional desktop and Streamer Webcam Picture-in-Picture (PiP) video recording for NVDA with kernel-level NVDA speech isolation.</p>
+      <div class="founder-strip">
+        <strong>Author &amp; Founder:</strong> Nguyen Van Khang &nbsp;|&nbsp;
+        <strong>Support:</strong> <a style="color:#ffffff;" href="mailto:k90421173@gmail.com">k90421173@gmail.com</a> &nbsp;|&nbsp;
+        <strong>Version:</strong> 1.1.0 &nbsp;|&nbsp;
+        <strong>License:</strong> GPL v2
+      </div>
+    </header>
+
+    <section id="sec-overview">
+      <h2>1. Overview &amp; Core Value</h2>
+      <p><strong>NVDA Streamer Video Recorder</strong> enables blind and visually impaired creators, educators, and streamers using <a href="https://www.nvaccess.org/">NVDA</a> to record crisp MP4 videos of their desktop and physical webcam while continuing to hear NVDA speech in their headphones—without leaking NVDA speech into the recorded audio track.</p>
+      <div class="callout">
+        <div class="callout-title">Zero Virtual Audio Cables Required</div>
+        <p style="margin:0;">Instead of relying on complex audio mixers or third-party virtual audio cables, this add-on uses Windows Core Audio process-excluded loopback directly at the OS mixer level and exposes an instant single-key command layer via <kbd>NVDA+V</kbd>.</p>
+      </div>
+    </section>
+
+    <section id="sec-architecture">
+      <h2>2. Key Technical Capabilities</h2>
+      <div class="card-grid">
+        <div class="feature-card">
+          <div class="feature-card-title">Kernel-Level NVDA Audio Isolation</div>
+          <p>Uses <a href="https://learn.microsoft.com/en-us/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-activateaudiointerfaceasync">Windows WASAPI Process-Excluded Loopback</a> (<code>VIRTUAL_AUDIO_DEVICE_PROCESS_LOOPBACK</code>) to exclude the <code>nvda.exe</code> process tree from system audio capture, with automatic gated fallback on older Windows builds.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card-title">Anti-Aliased Streamer Webcam PiP</div>
+          <p>Generates pure-Python RGBA alpha masks and colored borders for Bubble Circle, Rounded 16:9, and Flat 16:9 webcam overlays with mirror mode, size presets (18% / 24% / 32%), and four-corner placement.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card-title">Spoken Framing &amp; Lighting Assistant</div>
+          <p>Analyzes warmup frames from physical USB/integrated DirectShow cameras to warn if a privacy shutter is closed, report brightness levels, and guide face centering by speech.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card-title">Capture-Excluded Control Hub</div>
+          <p>Control dialogs use Win32 <code>WDA_EXCLUDEFROMCAPTURE</code> so pressing <kbd>NVDA+V</kbd> mid-recording never shows up in the recorded video, and multi-segment MPEG-TS recording protects against crashes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-shortcuts">
+      <h2>3. Keyboard Shortcuts</h2>
+      <p>Press <kbd>NVDA+V</kbd> once to enter the single-key command layer (focus stays in your active application), then press one key below:</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%;">Key</th>
+            <th style="width: 76%;">Action &amp; Spoken Feedback</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><kbd>R</kbd> or <kbd>Space</kbd></td><td>Start a new recording or stop and finalize the <code>.mp4</code> file.</td></tr>
+          <tr><td><kbd>P</kbd></td><td>Pause or resume the active recording seamlessly across segments.</td></tr>
+          <tr><td><kbd>T</kbd></td><td>Announce elapsed recording duration, physical webcam status, and audio isolation mode.</td></tr>
+          <tr><td><kbd>W</kbd></td><td>Toggle the Streamer Webcam PiP overlay on or off.</td></tr>
+          <tr><td><kbd>G</kbd></td><td>Cycle webcam corner position (Bottom-Right, Bottom-Left, Top-Left, Top-Right).</td></tr>
+          <tr><td><kbd>C</kbd></td><td>Cycle webcam frame shape (Bubble Circle, Rounded 16:9, Flat 16:9).</td></tr>
+          <tr><td><kbd>Z</kbd></td><td>Cycle webcam size (Small 18%, Medium 24%, Large 32%).</td></tr>
+          <tr><td><kbd>K</kbd></td><td>Run spoken framing, privacy-shutter, and room-lighting check on the physical webcam.</td></tr>
+          <tr><td><kbd>M</kbd> / <kbd>A</kbd></td><td><kbd>M</kbd>: Toggle microphone capture &nbsp;|&nbsp; <kbd>A</kbd>: Toggle system audio capture.</td></tr>
+          <tr><td><kbd>N</kbd></td><td>Cycle NVDA isolation mode (Headphones Standard / Speakers Max Ducking / Off).</td></tr>
+          <tr><td><kbd>O</kbd> / <kbd>S</kbd> / <kbd>U</kbd></td><td><kbd>O</kbd>: Open recordings folder &nbsp;|&nbsp; <kbd>S</kbd>: Open Settings &nbsp;|&nbsp; <kbd>U</kbd> (or double <kbd>NVDA+V</kbd>): Open accessible menu hub.</td></tr>
+          <tr><td><kbd>F</kbd> / <kbd>B</kbd></td><td><kbd>F</kbd>: Auto-download &amp; configure FFmpeg &nbsp;|&nbsp; <kbd>B</kbd>: Toggle NVDA browse mode screen layout.</td></tr>
+          <tr><td><kbd>H</kbd> / <kbd>F1</kbd> / <kbd>Esc</kbd></td><td><kbd>H</kbd> or <kbd>F1</kbd>: Show browseable shortcut help &nbsp;|&nbsp; <kbd>Esc</kbd>: Exit the command layer.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Direct global shortcuts (no command layer needed):</strong> <kbd>NVDA+Shift+V</kbd> (Start/Stop immediately), <kbd>NVDA+Alt+V</kbd> (Pause/Resume immediately), and <kbd>NVDA+Ctrl+V</kbd> (Report recording status).</p>
+    </section>
+
+    <section id="sec-workflow">
+      <h2>4. Quick Start Workflow</h2>
+      <ol>
+        <li><strong>Install the Add-on:</strong> Install <code>nvdaStreamerRecorder-1.1.0.nvda-addon</code> from the NVDA Add-on Store or file, and restart NVDA.</li>
+        <li><strong>Configure FFmpeg (One-Time):</strong> If FFmpeg is not already installed on your system, press <kbd>NVDA+V</kbd> then <kbd>F</kbd> to download and configure it automatically inside NVDA's user configuration folder with spoken percentage progress.</li>
+        <li><strong>Check Audio &amp; Camera:</strong> Use headphones for complete isolation, or press <kbd>NVDA+V</kbd> then <kbd>N</kbd> for Speakers Max mode (automatic mic ducking when NVDA speaks). Press <kbd>NVDA+V</kbd> then <kbd>K</kbd> to verify lighting and face centering.</li>
+        <li><strong>Record &amp; Export:</strong> Press <kbd>NVDA+V</kbd> then <kbd>R</kbd> to start and repeat to stop. Recordings are saved to <code>Videos\NVDA Streamer Recordings</code> (open anytime via <kbd>NVDA+V</kbd> then <kbd>O</kbd>).</li>
+      </ol>
+    </section>
+
+    <section id="sec-support">
+      <h2>5. Support, Source Code &amp; License</h2>
+      <ul>
+        <li><strong>Source Repository:</strong> <a href="https://github.com/klmlt2008khang-hash/nvdaStreamerRecorder">https://github.com/klmlt2008khang-hash/nvdaStreamerRecorder</a></li>
+        <li><strong>License:</strong> GNU General Public License v2.0 (<a href="https://www.gnu.org/licenses/gpl-2.0.html">GPL v2</a>)</li>
+      </ul>
+      <div class="support-box">
+        <div class="support-title">Technical Support &amp; Contact</div>
+        <p style="margin:0;">Author &amp; Maintainer: <strong>Nguyen Van Khang</strong> — Email: <a href="mailto:k90421173@gmail.com">k90421173@gmail.com</a></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,28 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: nvdaStreamerRecorder 1.0.0\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "NVDA Streamer Recorder"
+msgstr "Quay Video Streamer NVDA"
+
+msgid "Quay Video Streamer (&NVDA+V)..."
+msgstr "Quay Video Streamer (&NVDA+V)..."
+
+msgid "Mở bảng điều khiển quay video màn hình và Webcam Streamer"
+msgstr "Mở bảng điều khiển quay video màn hình và Webcam Streamer"
+
+msgid "Mở bảng điều khiển chức năng Quay Video & Webcam Streamer (ẩn khỏi video đang quay)"
+msgstr "Mở bảng điều khiển chức năng Quay Video & Webcam Streamer (ẩn khỏi video đang quay)"
+
+msgid "Bắt đầu hoặc Dừng quay video Streamer ngay lập tức"
+msgstr "Bắt đầu hoặc Dừng quay video Streamer ngay lập tức"
+
+msgid "Tạm dừng hoặc Tiếp tục phiên quay video hiện tại"
+msgstr "Tạm dừng hoặc Tiếp tục phiên quay video hiện tại"
+
+msgid "Đọc thời lượng đang quay, trạng thái Webcam và chế độ tách tiếng NVDA"
+msgstr "Đọc thời lượng đang quay, trạng thái Webcam và chế độ tách tiếng NVDA"

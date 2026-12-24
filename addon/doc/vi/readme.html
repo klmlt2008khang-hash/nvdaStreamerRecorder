@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Tài Liệu Kỹ Thuật &amp; Hướng Dẫn Sử Dụng Chính Thức — NVDA Streamer Video Recorder</title>
+  <style>
+    :root {
+      --primary: #0f3d68;
+      --accent:  #0284c7;
+      --stamp:   #c81e1e;
+      --surface: #f1f6fb;
+      --border:  #cbd5e1;
+      --text:    #1e293b;
+      --muted:   #475569;
+      --bg:      #ffffff;
+    }
+
+    @page {
+      size: A4;
+      margin: 13.5mm 17mm 15.5mm;
+      background: var(--bg);
+      @bottom-left {
+        content: "NVDA Streamer Video Recorder — Sáng lập bởi Nguyễn Văn Khang (k90421173@gmail.com)";
+        font-family: 'Inter', 'DejaVu Sans', sans-serif;
+        font-size: 9pt;
+        color: var(--muted);
+      }
+      @bottom-right {
+        content: "Trang " counter(page) " / " counter(pages);
+        font-family: 'Inter', 'DejaVu Sans', sans-serif;
+        font-size: 9pt;
+        white-space: nowrap;
+        color: var(--muted);
+      }
+    }
+    @page :first {
+      @bottom-left { content: none; }
+      @bottom-right { content: none; }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: transparent; }
+    body {
+      font-family: 'Inter', 'DejaVu Sans', sans-serif;
+      font-size: 11pt;
+      line-height: 1.5;
+      color: var(--text);
+      letter-spacing: normal;
+    }
+    @media screen {
+      html, body { background: var(--bg); }
+      body { max-width: 900px; margin: 0 auto; padding: 32px 40px; }
+    }
+
+    main.document-flow { width: 100%; margin: 0; padding: 0; }
+
+    .hero-header {
+      background: linear-gradient(135deg, #0b2d4d 0%, #0f3d68 65%, #0284c7 100%);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 17px 22px;
+      margin-bottom: 13px;
+      break-inside: avoid;
+    }
+    .hero-kicker {
+      font-size: 9.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #bae6fd;
+      margin-bottom: 4px;
+    }
+    h1 {
+      font-family: 'Inter', 'DejaVu Sans', sans-serif;
+      font-size: 21.5pt;
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 0 0 6px 0;
+      color: #ffffff;
+      letter-spacing: normal;
+    }
+    .hero-subtitle {
+      font-size: 10.6pt;
+      color: #e2e8f0;
+      margin: 0 0 10px 0;
+      line-height: 1.43;
+    }
+    .founder-strip {
+      background: rgba(255, 255, 255, 0.13);
+      border-inline-start: 4px solid #38bdf8;
+      border-radius: 4px;
+      padding: 8px 12px;
+      font-size: 10.2pt;
+      color: #ffffff;
+    }
+    .founder-strip strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    h2 {
+      font-family: 'Inter', 'DejaVu Sans', sans-serif;
+      font-size: 14.8pt;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 13px 0 6px 0;
+      padding-bottom: 4px;
+      border-bottom: 2px solid var(--primary);
+      color: var(--primary);
+      break-after: avoid;
+    }
+    p { margin: 0 0 7px 0; }
+    ul, ol { margin: 0 0 7px 0; padding-inline-start: 20px; }
+    li { margin-bottom: 3px; font-size: 10.2pt; }
+    a { color: var(--primary); text-decoration: underline; text-underline-offset: 2.5px; overflow-wrap: anywhere; }
+    code, kbd {
+      font-family: 'DejaVu Sans Mono', monospace;
+      font-size: 10pt;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 5px;
+      color: #0b2d4d;
+    }
+
+    section { margin-bottom: 10px; break-inside: auto; }
+
+    .callout {
+      background: var(--surface);
+      border-inline-start: 4px solid var(--primary);
+      border-radius: 6px;
+      padding: 9px 14px;
+      margin: 9px 0;
+      break-inside: avoid;
+    }
+    .callout-title {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 3px;
+      font-size: 10.8pt;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 8px 0;
+      break-inside: auto;
+    }
+    .feature-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 9px 12px;
+      background: #ffffff;
+      break-inside: avoid;
+    }
+    .feature-card-title {
+      font-weight: 700;
+      font-size: 10.6pt;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+    .feature-card p {
+      font-size: 10pt;
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    figure {
+      margin: 9px 0;
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fafcff;
+      break-inside: avoid;
+    }
+    figcaption {
+      font-size: 9.2pt;
+      color: var(--muted);
+      margin-top: 4px;
+      text-align: center;
+    }
+
+    .step-block {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin: 6px 0;
+      break-inside: avoid;
+    }
+    .step-badge {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 10pt;
+      min-width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0;
+      break-inside: auto;
+    }
+    th, td {
+      text-align: start;
+      padding: 5.8px 9px;
+      font-size: 10pt;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+    th {
+      background: var(--primary);
+      border-bottom: 2px solid var(--primary);
+      font-weight: 700;
+      color: #ffffff;
+    }
+    td { border-bottom: 1px solid var(--border); }
+    tbody tr:nth-child(even) { background: var(--surface); }
+    tr { break-inside: avoid; }
+
+    .support-certification-panel {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      margin-top: 10px;
+      padding: 12px 16px;
+      border: 1.5px solid #fecaca;
+      border-inline-start: 5px solid var(--stamp);
+      border-radius: 8px;
+      background: #fffafa;
+      break-inside: avoid;
+    }
+    .support-details {
+      flex: 1;
+    }
+    .support-title {
+      font-size: 12pt;
+      font-weight: 800;
+      color: var(--stamp);
+      margin: 0 0 5px 0;
+    }
+    .email-red {
+      color: var(--stamp);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+    .stamp-box {
+      flex-shrink: 0;
+      width: 148px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="document-flow">
+
+    <header class="hero-header">
+      <div class="hero-kicker">Tài Liệu Kỹ Thuật &amp; Hướng Dẫn Vận Hành Chính Thức</div>
+      <h1>NVDA Streamer Video Recorder</h1>
+      <p class="hero-subtitle">Giải pháp quay video màn hình tích hợp góc Webcam Streamer và công nghệ cô lập giọng đọc màn hình cấp nhân hệ điều hành dành cho cộng đồng người dùng khiếm thị.</p>
+      <div class="founder-strip">
+        <strong>Nhà sáng lập:</strong> Nguyễn Văn Khang &nbsp;|&nbsp;
+        <strong>Trợ giúp:</strong> k90421173@gmail.com &nbsp;|&nbsp;
+        <strong>Phiên bản:</strong> 1.1.0
+      </div>
+    </header>
+
+    <section id="sec-vision">
+      <h2>1. Tầm Nhìn Sáng Lập &amp; Giá Trị Cốt Lõi</h2>
+      <p>Được sáng lập và định hướng kiến trúc bởi <strong>Nguyễn Văn Khang</strong>, <strong>NVDA Streamer Video Recorder</strong> được phát triển nhằm giải quyết bài toán kỹ thuật cốt lõi trong hoạt động sáng tạo nội dung số, giảng dạy trực tuyến và thuyết trình của người khiếm thị trên máy tính: làm thế nào để người điều khiển vẫn nghe trọn vẹn phản hồi giọng đọc màn hình trong lúc thao tác mà bản ghi xuất ra hoàn toàn sạch tiếng đọc, đồng thời hiển thị khung hình cá nhân chuyên nghiệp như một Streamer.</p>
+
+      <div class="callout">
+        <div class="callout-title">Định Hướng Từ Nhà Sáng Lập Nguyễn Văn Khang</div>
+        <p style="margin:0;">Giải pháp đặt trọng tâm vào tính tự chủ tuyệt đối: loại bỏ hoàn toàn sự phụ thuộc vào phần mềm trộn âm phức tạp hay cáp âm thanh ảo bên thứ ba, cho phép người dùng <a href="https://www.nvaccess.org/">NVDA</a> kích hoạt, căn chỉnh góc mặt Webcam và xuất bản video chuẩn MP4 chỉ bằng hệ thống phím lệnh đơn tức thì.</p>
+      </div>
+
+      <figure>
+        <svg viewBox="0 0 680 166" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ kiến trúc tách kênh âm thanh NVDA và ghép hình Streamer">
+          <rect x="8" y="6" width="185" height="41" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+          <text x="100" y="24" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#991b1b">Tiến trình nvda.exe</text>
+          <text x="100" y="39" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.5" fill="#7f1d1d">Giọng đọc &amp; Âm báo bíp</text>
+
+          <rect x="8" y="61" width="185" height="41" rx="6" fill="#f1f6fb" stroke="#0f3d68" stroke-width="1.5"/>
+          <text x="100" y="79" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#0f3d68">Âm thanh Máy tính &amp; Mic</text>
+          <text x="100" y="94" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">Trình duyệt, Nhạc, Giọng nói</text>
+
+          <rect x="8" y="116" width="185" height="41" rx="6" fill="#f1f6fb" stroke="#0284c7" stroke-width="1.5"/>
+          <text x="100" y="134" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#0369a1">Màn hình &amp; Webcam</text>
+          <text x="100" y="149" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">Desktop + Khung PiP Neon</text>
+
+          <line x1="193" y1="27" x2="468" y2="27" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,4"/>
+          <polygon points="468,27 460,22 460,32" fill="#dc2626"/>
+          <text x="330" y="19" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.5" font-weight="600" fill="#991b1b">Chỉ phát ra Tai nghe người dùng (Loại trừ khỏi bản ghi)</text>
+
+          <rect x="470" y="6" width="200" height="41" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+          <text x="570" y="24" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#9a3412">Tai nghe Người điều khiển</text>
+          <text x="570" y="39" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.5" fill="#7c2d12">Nghe đầy đủ NVDA + Máy tính</text>
+
+          <line x1="193" y1="82" x2="245" y2="82" stroke="#0f3d68" stroke-width="1.8"/>
+          <polygon points="245,82 237,77 237,87" fill="#0f3d68"/>
+          <line x1="193" y1="137" x2="245" y2="128" stroke="#0284c7" stroke-width="1.8"/>
+          <polygon points="245,128 236,125 239,134" fill="#0284c7"/>
+
+          <rect x="247" y="63" width="188" height="88" rx="7" fill="#0f3d68"/>
+          <text x="341" y="86" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">Bộ Xử Lý Trung Tâm</text>
+          <text x="341" y="103" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.5" fill="#bae6fd">WASAPI Process Loopback</text>
+          <text x="341" y="119" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.5" fill="#bae6fd">+ Động cơ ghép hình FFmpeg</text>
+          <text x="341" y="135" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.5" fill="#bae6fd">+ Ghi phân đoạn chống lỗi</text>
+
+          <line x1="435" y1="107" x2="468" y2="107" stroke="#0f3d68" stroke-width="2"/>
+          <polygon points="468,107 460,102 460,112" fill="#0f3d68"/>
+
+          <rect x="470" y="75" width="200" height="64" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+          <text x="570" y="96" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="11.5" font-weight="700" fill="#065f46">Video MP4 Xuất Bản</text>
+          <text x="570" y="113" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.5" fill="#047857">H.264 + AAC Stereo 48kHz</text>
+          <text x="570" y="129" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.5" font-weight="600" fill="#065f46">0% Tiếng đọc NVDA lọt vào</text>
+        </svg>
+        <figcaption>Hình 1: Kiến trúc phân tách luồng âm thanh NVDA và tổng hợp hình ảnh Streamer thời gian thực.</figcaption>
+      </figure>
+    </section>
+
+    <section id="sec-arch">
+      <h2>2. Nền Tảng Công Nghệ Trọng Điểm</h2>
+      <div class="card-grid">
+        <div class="feature-card">
+          <div class="feature-card-title">Cô Lập Âm Thanh Cấp Nhân Windows</div>
+          <p>Khai thác giao diện <a href="https://learn.microsoft.com/en-us/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-activateaudiointerfaceasync">WASAPI Process-Excluded Loopback</a> để lọc bỏ tiến trình <code>nvda.exe</code> ngay tại bộ trộn nhân Windows mà không cần cài cáp ảo.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card-title">Góc Webcam Streamer Chống Răng Cưa</div>
+          <p>Kết hợp <a href="https://www.ffmpeg.org/">FFmpeg</a> và mặt nạ đồ họa RGBA tạo khung tròn Bubble, khung bo góc 16:9 viền màu nổi bật cùng chế độ lật gương tự nhiên.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card-title">Trợ Lý Giọng Nói Căn Chỉnh Góc Mặt</div>
+          <p>Phân tích trực tiếp độ sáng môi trường, cảnh báo khi nắp che riêng tư của Camera đang đóng và hướng dẫn người dùng ngồi đúng tâm khung hình bằng giọng nói.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card-title">Lớp Phím Đơn &amp; Giao Diện Tàng Hình</div>
+          <p>Điều khiển xuyên suốt qua <a href="https://download.nvaccess.org/documentation/developerGuide.html">NVDA GlobalPlugin</a> mà không rời cửa sổ đang mở; hộp thoại cài đặt tự ẩn khỏi bản ghi nhờ cờ <a href="https://www.ioactive.com/signal-windows-desktop-contentprotection-bypass/">WDA_EXCLUDEFROMCAPTURE</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-shortcuts">
+      <h2>3. Hệ Thống Phím Lệnh Chuẩn Hóa</h2>
+      <p>Người dùng nhấn tổ hợp <kbd>NVDA + V</kbd> rồi thả tay (hệ thống phát âm bíp ngắn xác nhận), sau đó bấm <strong>một phím đơn</strong> bên dưới để kích hoạt tức thì chức năng tương ứng:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%;">Phím lệnh đơn</th>
+            <th style="width: 76%;">Chức năng thực thi &amp; Phản hồi giọng nói</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><kbd>R</kbd> hoặc <kbd>Space</kbd></td>
+            <td>Bắt đầu phiên ghi hình mới hoặc Dừng quay và đóng gói tệp video chuẩn <code>.mp4</code>.</td>
+          </tr>
+          <tr>
+            <td><kbd>P</kbd></td>
+            <td>Tạm dừng phiên ghi hình hiện tại hoặc Tiếp tục ghi nối liền mạch không lệch tiếng.</td>
+          </tr>
+          <tr>
+            <td><kbd>T</kbd></td>
+            <td>Đọc thời lượng đã ghi hình, trạng thái góc Webcam và chế độ cô lập âm thanh hiện hành.</td>
+          </tr>
+          <tr>
+            <td><kbd>W</kbd></td>
+            <td>Bật hoặc Tắt lớp hiển thị góc Webcam Streamer trên video.</td>
+          </tr>
+          <tr>
+            <td><kbd>G</kbd></td>
+            <td>Luân chuyển vị trí đặt Webcam qua 4 góc: Dưới-Phải, Dưới-Trái, Trên-Trái, Trên-Phải.</td>
+          </tr>
+          <tr>
+            <td><kbd>C</kbd></td>
+            <td>Đổi kiểu dáng khung Webcam: Hình tròn Bubble, Chữ nhật bo góc 16:9, Chữ nhật phẳng.</td>
+          </tr>
+          <tr>
+            <td><kbd>Z</kbd></td>
+            <td>Đổi tỷ lệ kích thước góc Webcam: Nhỏ gọn (18%), Vừa chuẩn (24%), Lớn rõ nét (32%).</td>
+          </tr>
+          <tr>
+            <td><kbd>K</kbd></td>
+            <td>Chụp kiểm tra nhanh độ sáng phòng, nắp che Camera và độ cân đối vị trí khuôn mặt.</td>
+          </tr>
+          <tr>
+            <td><kbd>M</kbd> / <kbd>A</kbd></td>
+            <td><kbd>M</kbd>: Bật/Tắt thu giọng nói Micro &nbsp;|&nbsp; <kbd>A</kbd>: Bật/Tắt thu âm thanh phát ra từ máy tính.</td>
+          </tr>
+          <tr>
+            <td><kbd>N</kbd></td>
+            <td>Chuyển chế độ lọc tiếng NVDA: Chuẩn Tai nghe, Tối đa cho Loa ngoài (tự ngắt Mic khi NVDA đọc), hoặc Tắt.</td>
+          </tr>
+          <tr>
+            <td><kbd>O</kbd> / <kbd>S</kbd> / <kbd>U</kbd></td>
+            <td><kbd>O</kbd>: Mở thư mục lưu video &nbsp;|&nbsp; <kbd>S</kbd>: Mở Cài đặt chuyên sâu &nbsp;|&nbsp; <kbd>U</kbd>: Mở menu danh sách mũi tên.</td>
+          </tr>
+          <tr>
+            <td><kbd>F</kbd> / <kbd>B</kbd></td>
+            <td><kbd>F</kbd>: Tự động tải &amp; cấu hình bộ mã hóa FFmpeg &nbsp;|&nbsp; <kbd>B</kbd>: Bật/Tắt bố cục màn hình trình duyệt web.</td>
+          </tr>
+          <tr>
+            <td><kbd>H</kbd> / <kbd>F1</kbd> / <kbd>Esc</kbd></td>
+            <td><kbd>H</kbd> hoặc <kbd>F1</kbd>: Hiển thị cửa sổ trợ giúp kèm liên hệ hỗ trợ &nbsp;|&nbsp; <kbd>Esc</kbd>: Hủy lớp phím lệnh.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p><strong>Tổ hợp thao tác nhanh không cần qua bước đệm:</strong> <kbd>NVDA + Shift + V</kbd> (Quay / Dừng ngay), <kbd>NVDA + Alt + V</kbd> (Tạm dừng / Tiếp tục ngay), và <kbd>NVDA + Ctrl + V</kbd> (Nghe nhanh thời gian đang quay).</p>
+    </section>
+
+    <section id="sec-workflow">
+      <h2>4. Quy Trình Triển Khai &amp; Khuyến Nghị Vận Hành</h2>
+
+      <div class="step-block">
+        <span class="step-badge">1</span>
+        <div><strong>Cài đặt gói bổ trợ:</strong> Giải nén gói phát hành và kích hoạt tệp <code>nvdaStreamerRecorder-1.1.0.nvda-addon</code>, chọn xác nhận cài đặt và khởi động lại NVDA để nạp mô-đun toàn cục.</div>
+      </div>
+      <div class="step-block">
+        <span class="step-badge">2</span>
+        <div><strong>Khởi tạo động cơ mã hóa lần đầu:</strong> Nếu máy tính chưa có sẵn FFmpeg, nhấn <kbd>NVDA + V</kbd> rồi nhấn <kbd>F</kbd>. Hệ thống sẽ tự động tải về, giải nén và thông báo tiến trình theo từng mốc phần trăm.</div>
+      </div>
+      <div class="step-block">
+        <span class="step-badge">3</span>
+        <div><strong>Chuẩn bị âm thanh &amp; khung hình Streamer:</strong> Khuyến nghị sử dụng tai nghe để đạt độ tách âm tuyệt đối; nếu dùng loa ngoài, nhấn <kbd>NVDA + V</kbd> rồi nhấn <kbd>N</kbd> để kích hoạt chế độ chống vọng qua Micro, sau đó nhấn <kbd>NVDA + V</kbd> rồi nhấn <kbd>K</kbd> để kiểm tra ánh sáng và góc mặt.</div>
+      </div>
+      <div class="step-block">
+        <span class="step-badge">4</span>
+        <div><strong>Ghi hình &amp; xuất bản an toàn:</strong> Nhấn <kbd>NVDA + V</kbd> rồi nhấn <kbd>R</kbd> để bắt đầu và lặp lại khi kết thúc. Bản ghi được lưu tự động tại thư mục <code>Videos\NVDA Streamer Recordings</code> (mở nhanh bằng <kbd>NVDA + V</kbd> rồi nhấn <kbd>O</kbd>).</div>
+      </div>
+    </section>
+
+    <section id="sec-help-support">
+      <h2>5. Trợ Giúp Kỹ Thuật, Nguồn Tham Chiếu &amp; Xác Nhận Sáng Lập</h2>
+      <ul>
+        <li><strong>NV Access — NVDA Developer Guide:</strong> <a href="https://download.nvaccess.org/documentation/developerGuide.html">https://download.nvaccess.org/documentation/developerGuide.html</a></li>
+        <li><strong>Microsoft Win32 Core Audio (ActivateAudioInterfaceAsync):</strong> <a href="https://learn.microsoft.com/en-us/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-activateaudiointerfaceasync">https://learn.microsoft.com/en-us/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-activateaudiointerfaceasync</a></li>
+        <li><strong>FFmpeg Desktop Capture &amp; Windows Display Affinity:</strong> <a href="https://trac.ffmpeg.org/wiki/Capture/Desktop">https://trac.ffmpeg.org/wiki/Capture/Desktop</a> &nbsp;|&nbsp; <a href="https://www.ioactive.com/signal-windows-desktop-contentprotection-bypass/">https://www.ioactive.com/signal-windows-desktop-contentprotection-bypass/</a></li>
+      </ul>
+
+      <div class="support-certification-panel">
+        <div class="support-details">
+          <div class="support-title">TRUNG TÂM TRỢ GIÚP &amp; LIÊN HỆ BẢN QUYỀN SÁNG LẬP</div>
+          <p style="margin-bottom: 5px;">Mọi yêu cầu trợ giúp kỹ thuật, hướng dẫn sử dụng hoặc đóng góp phát triển tính năng mới cho giải pháp <strong>NVDA Streamer Video Recorder</strong>, vui lòng liên hệ trực tiếp Nhà sáng lập:</p>
+          <p style="margin-bottom: 4px;"><strong>Nhà sáng lập &amp; Chủ nhiệm dự án:</strong> Nguyễn Văn Khang</p>
+          <p style="margin: 0;"><strong>Email trợ giúp chính thức:</strong> <a class="email-red" href="mailto:k90421173@gmail.com">k90421173@gmail.com</a></p>
+        </div>
+
+        <div class="stamp-box">
+          <svg viewBox="0 0 156 156" width="136" height="136" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dấu đỏ xác nhận bản quyền sáng lập Nguyễn Văn Khang">
+            <defs>
+              <path id="topArc" d="M 24,78 A 54,54 0 1,1 132,78" />
+              <path id="botArc" d="M 132,78 A 54,54 0 1,1 24,78" />
+            </defs>
+            <g transform="rotate(-7 78 78)" opacity="0.93">
+              <circle cx="78" cy="78" r="71" fill="rgba(200,30,30,0.04)" stroke="#c81e1e" stroke-width="3.6"/>
+              <circle cx="78" cy="78" r="65" fill="none" stroke="#c81e1e" stroke-width="1.2"/>
+              <circle cx="78" cy="78" r="43" fill="none" stroke="#c81e1e" stroke-width="1.6" stroke-dasharray="3,2"/>
+
+              <text font-family="Inter, DejaVu Sans, sans-serif" font-size="8.4" font-weight="800" fill="#c81e1e" letter-spacing="0.8">
+                <textPath href="#topArc" startOffset="50%" text-anchor="middle">NVDA STREAMER RECORDER</textPath>
+              </text>
+              <text font-family="Inter, DejaVu Sans, sans-serif" font-size="8.2" font-weight="800" fill="#c81e1e" letter-spacing="0.9">
+                <textPath href="#botArc" startOffset="50%" text-anchor="middle">BẢN QUYỀN CHÍNH THỨC</textPath>
+              </text>
+
+              <rect x="18" y="65" width="120" height="27" rx="3" fill="#fffafa" stroke="#c81e1e" stroke-width="1.8"/>
+              <text x="78" y="76" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="7.5" font-weight="700" fill="#c81e1e">NHÀ SÁNG LẬP</text>
+              <text x="78" y="88" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.6" font-weight="800" fill="#c81e1e">NGUYỄN VĂN KHANG</text>
+
+              <polygon points="78,46 80.2,52.2 86.8,52.2 81.5,56.1 83.5,62.4 78,58.5 72.5,62.4 74.5,56.1 69.2,52.2 75.8,52.2" fill="#c81e1e"/>
+              <text x="78" y="106" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="6.8" font-weight="700" fill="#c81e1e">VERIFIED EDITION</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
