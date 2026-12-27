@@ -28,6 +28,8 @@ import time
 import uuid
 from typing import Callable, List, Optional, Set, Tuple
 
+from .i18n import _
+
 IS_WINDOWS = sys.platform == "win32"
 
 # Core Audio & COM Constants
@@ -524,7 +526,7 @@ class WasapiPipeStreamer:
     def start_and_wait_ready(self, timeout: float = 5.0) -> bool:
         """Initialize WASAPI + Named Pipe in a dedicated MTA thread and return True if ready."""
         if not IS_WINDOWS:
-            self.init_error = "WASAPI requires Windows."
+            self.init_error = _("WASAPI requires Windows.")
             return False
         self._thread = threading.Thread(
             target=self._worker_main,
@@ -533,7 +535,7 @@ class WasapiPipeStreamer:
         )
         self._thread.start()
         if not self._ready_event.wait(timeout=timeout):
-            self.init_error = "Timed out initializing WASAPI audio interface."
+            self.init_error = _("Timed out initializing WASAPI audio interface.")
             self.stop()
             return False
         return self.actual_mode not in ("uninitialized", "failed")
@@ -711,7 +713,7 @@ class WasapiPipeStreamer:
         for idx, (rate, flags, buf_dur) in enumerate(candidates):
             client = activate_cb()
             if not client:
-                return None, None, 48000, "No active Windows audio endpoint available."
+                return None, None, 48000, _("No active Windows audio endpoint available.")
 
             init_fn = _vtable_func(
                 client,
@@ -750,7 +752,9 @@ class WasapiPipeStreamer:
 
             return client, cap_ptr.value, rate, None
 
-        return None, None, 48000, f"IAudioClient initialization failed (hr=0x{last_hr & 0xFFFFFFFF:08X})."
+        return None, None, 48000, _("IAudioClient initialization failed (hr=0x{hr}).").format(
+            hr=f"{last_hr & 0xFFFFFFFF:08X}"
+        )
 
     def _worker_main(self) -> None:
         kernel32 = ctypes.windll.kernel32
@@ -858,7 +862,7 @@ class WasapiPipeStreamer:
 
             if not audio_client or not capture_client:
                 self.actual_mode = "failed"
-                self.init_error = err_msg or "No active Windows audio endpoint available."
+                self.init_error = err_msg or _("No active Windows audio endpoint available.")
                 self._ready_event.set()
                 return
 
@@ -882,7 +886,7 @@ class WasapiPipeStreamer:
             if not pipe_handle or pipe_handle == INVALID_HANDLE_VALUE:
                 pipe_handle = None
                 self.actual_mode = "failed"
-                self.init_error = "CreateNamedPipeW failed."
+                self.init_error = _("CreateNamedPipeW failed.")
                 self._ready_event.set()
                 return
 
@@ -1021,7 +1025,7 @@ class WasapiPipeStreamer:
                     deficit = expected_frames - emitted_frames
                     if deficit >= silence_10ms_frames * 2:
                         fill_chunks = min(deficit // silence_10ms_frames, 5)
-                        for _ in range(fill_chunks):
+                        for _chunk in range(fill_chunks):
                             if not write_pipe_chunk(silence_10ms_bytes):
                                 return
                             emitted_frames += silence_10ms_frames

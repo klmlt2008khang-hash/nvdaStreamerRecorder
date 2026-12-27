@@ -1,27 +1,27 @@
 # -*- coding: utf-8 -*-
-"""NVDA Global Plugin: NVDA Streamer Video Recorder v1.1.0 (NVDA+V Single-Key Command Layer).
+"""NVDA Global Plugin: NVDA Streamer Video Recorder (NVDA+V Single-Key Command Layer).
 
 Workflow:
-- Press `NVDA+V` once to enter the instant single-key command layer (focus stays in your current app!).
+- Press `NVDA+V` once to enter the instant single-key command layer (focus stays in your current app).
 - Then press a single key:
-    R / Space : Bắt đầu quay / Dừng quay và lưu video MP4
-    P         : Tạm dừng / Tiếp tục quay
-    T         : Đọc thời gian đã quay, trạng thái Webcam & tách âm NVDA
-    W         : Bật / Tắt góc Webcam Streamer
-    G         : Đổi vị trí góc Webcam (4 góc màn hình)
-    C         : Đổi kiểu khung Webcam (Tròn Bubble / Bo góc 16:9 / Chữ nhật)
-    Z         : Đổi kích thước góc Webcam (Nhỏ / Vừa / Lớn)
-    K         : Kiểm tra góc mặt & độ sáng Webcam bằng giọng nói
-    M         : Bật / Tắt thu giọng nói từ Micro
-    A         : Bật / Tắt thu âm thanh máy tính
-    N         : Chuyển chế độ chống lọt tiếng NVDA (Chuẩn Tai nghe / Tối đa Loa ngoài / Tắt)
-    O         : Mở thư mục chứa video đã quay
-    S         : Mở hộp thoại Cài đặt chuyên sâu
-    U         : Mở bảng menu danh sách trực quan
-    F         : Tải và cài đặt tự động bộ mã hóa FFmpeg
-    B         : Chuyển bố cục màn hình trình duyệt (chức năng NVDA+V gốc)
-    H / F1    : Nghe danh sách phím tắt đơn (hiển thị cửa sổ văn bản dễ đọc)
-    Esc       : Hủy chế độ phím lệnh
+    R / Space : Start recording or stop & save MP4
+    P         : Pause / Resume recording
+    T         : Announce elapsed duration, webcam status & NVDA audio isolation mode
+    W         : Toggle Streamer Webcam overlay
+    G         : Cycle webcam corner position (4 corners)
+    C         : Cycle webcam frame shape (Bubble Circle / Rounded 16:9 / Flat 16:9)
+    Z         : Cycle webcam overlay size (Small / Medium / Large)
+    K         : Check webcam framing & room lighting by speech
+    M         : Toggle microphone voiceover capture
+    A         : Toggle system audio capture
+    N         : Cycle NVDA speech isolation mode (Headphones Standard / Speakers Max / Off)
+    O         : Open recorded videos folder
+    S         : Open Advanced Settings dialog
+    U         : Open accessible action list hub
+    F         : Auto-download & install FFmpeg encoder
+    B         : Toggle browser screen layout (original NVDA+V browse mode command)
+    H / F1    : Show browseable single-key shortcut reference
+    Esc       : Cancel command layer
 """
 
 import inspect
@@ -32,7 +32,6 @@ import threading
 import time
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
-import addonHandler
 import api
 import globalPluginHandler
 import globalVars
@@ -43,24 +42,16 @@ import tones
 import ui
 import wx
 
-try:
-    addonHandler.initTranslation()
-except Exception:
-    pass
-
-if "_" not in globals():
-    def _(s: str) -> str:  # type: ignore
-        return s
-
 from .configSpec import (
-    CORNER_LABELS,
     CORNER_ORDER,
-    SHAPE_LABELS,
     SHAPE_ORDER,
-    SIZE_LABELS,
     SIZE_ORDER,
+    get_addon_version,
+    get_corner_label,
     get_effective_output_dir,
     get_plugin_config,
+    get_shape_label,
+    get_size_label,
 )
 from .ffmpegManager import (
     check_webcam_framing_and_lighting,
@@ -69,6 +60,7 @@ from .ffmpegManager import (
     resolve_preferred_webcam,
     warm_ffmpeg_and_devices_async,
 )
+from .i18n import _
 from .recorderEngine import (
     STATE_COUNTDOWN,
     STATE_IDLE,
@@ -87,35 +79,38 @@ from .studioGui import (
 IS_WINDOWS = sys.platform == "win32"
 LAYER_TIMEOUT_MS = 12000
 
-LAYER_HELP_TEXT = (
-    "NVDA STREAMER VIDEO RECORDER v1.1.0 — Sáng lập bởi Nguyễn Văn Khang\n"
-    "Email trợ giúp chính thức: k90421173@gmail.com\n\n"
-    "DANH SÁCH PHÍM LỆNH ĐƠN SAU KHI ẤN NVDA+V:\n"
-    "- R hoặc Phím cách (Space): Bắt đầu quay mới / Dừng quay và lưu tệp MP4.\n"
-    "- P: Tạm dừng hoặc Tiếp tục phiên quay hiện tại.\n"
-    "- T: Đọc thời lượng đã quay, tên Webcam vật lý và chế độ âm thanh.\n"
-    "- W: Bật hoặc Tắt góc Webcam Streamer.\n"
-    "- G: Đổi vị trí góc đặt Webcam (Dưới-Phải, Dưới-Trái, Trên-Trái, Trên-Phải).\n"
-    "- C: Đổi kiểu khung Webcam (Hình tròn Bubble, Chữ nhật bo góc 16:9, Chữ nhật phẳng).\n"
-    "- Z: Đổi kích thước góc Webcam (Nhỏ 18%, Vừa 24%, Lớn 32%).\n"
-    "- K: Kiểm tra góc mặt và độ sáng Webcam vật lý bằng giọng nói.\n"
-    "- M: Bật hoặc Tắt thu giọng nói từ Micro (Tắt Micro nếu chỉ muốn thu âm thanh gốc máy tính).\n"
-    "- A: Bật hoặc Tắt thu âm thanh máy tính (Video, Nhạc, Trình duyệt, Game).\n"
-    "- N: Đổi chế độ chống lọt tiếng NVDA (Chuẩn Tai nghe / Tối đa cho Loa ngoài / Tắt).\n"
-    "- O: Mở thư mục lưu video đã quay.\n"
-    "- S: Mở hộp thoại Cài đặt chuyên sâu.\n"
-    "- U (hoặc ấn NVDA+V hai lần): Mở bảng điều khiển dạng danh sách mũi tên Lên/Xuống.\n"
-    "- F: Tải và cài đặt tự động bộ mã hóa FFmpeg.\n"
-    "- B: Bật/tắt bố cục màn hình trình duyệt (chức năng NVDA+V gốc khi lướt web).\n"
-    "- H hoặc F1: Mở bảng trợ giúp phím tắt này.\n"
-    "- Esc: Thoát lớp phím lệnh.\n\n"
-    "MẸO THU ÂM THANH MÁY TÍNH SẠCH 100% KHÔNG TIẾNG NVDA:\n"
-    "1. Khi bật chống lọt tiếng NVDA (mặc định), Add-on tách tiếng NVDA ngay ở nhân Windows WASAPI,\n"
-    "   giữ nguyên 100% âm thanh video/nhạc trên máy tính mà không hề có giọng đọc NVDA.\n"
-    "2. Nếu bạn dùng Loa ngoài laptop (không đeo tai nghe): Hãy bật chế độ 'Loa ngoài' (phím N)\n"
-    "   để Micro tự ngắt khi NVDA phát tiếng ra loa, hoặc ấn phím M tắt Micro nếu bạn không thuyết minh.\n\n"
-    "TRỢ GIÚP & BẢN QUYỀN: Nguyễn Văn Khang — Email: k90421173@gmail.com"
-)
+
+def _get_layer_help_text() -> str:
+    """Return localized browseable shortcut help for the active NVDA UI language."""
+    return _(
+        "NVDA STREAMER VIDEO RECORDER v{version} — Founded by Nguyen Van Khang\n"
+        "Official Support Email: k90421173@gmail.com\n\n"
+        "SINGLE-KEY COMMANDS AFTER PRESSING NVDA+V:\n"
+        "- R or Space: Start a new recording, or stop and save the MP4 file.\n"
+        "- P: Pause or resume the current recording session.\n"
+        "- T: Announce elapsed time, physical webcam name, and audio isolation mode.\n"
+        "- W: Toggle the Streamer Webcam PiP overlay on or off.\n"
+        "- G: Cycle webcam corner position (Bottom-Right, Bottom-Left, Top-Left, Top-Right).\n"
+        "- C: Cycle webcam frame shape (Streamer Circle, Rounded 16:9, Flat 16:9).\n"
+        "- Z: Cycle webcam overlay size (Compact 18%, Standard 24%, Large 32%).\n"
+        "- K: Run spoken framing, privacy-shutter, and lighting check on the physical webcam.\n"
+        "- M: Toggle microphone voiceover (disable Mic to record pure system audio only).\n"
+        "- A: Toggle system audio capture (Video, Music, Browser, Games).\n"
+        "- N: Cycle NVDA speech isolation (Headphones Standard / Speakers Max Ducking / Off).\n"
+        "- O: Open the recorded videos output folder.\n"
+        "- S: Open the Advanced Settings dialog.\n"
+        "- U (or press NVDA+V twice): Open the arrow-navigable Studio Control Hub.\n"
+        "- F: Auto-download and configure the FFmpeg encoder.\n"
+        "- B: Toggle browser screen layout (original NVDA+V browse mode command).\n"
+        "- H or F1: Open this browseable shortcut help window.\n"
+        "- Esc: Exit the command layer.\n\n"
+        "TIPS FOR 100% CLEAN SYSTEM AUDIO WITHOUT NVDA SPEECH:\n"
+        "1. With NVDA isolation enabled (default), the add-on excludes NVDA at the Windows WASAPI kernel mixer,\n"
+        "   preserving 100% of system video/music audio with zero NVDA speech in the MP4.\n"
+        "2. If you use external speakers without headphones: select 'Speakers Max' mode (key N)\n"
+        "   to auto-mute the microphone whenever NVDA speaks, or press M to mute the mic when not narrating.\n\n"
+        "SUPPORT & LICENSE (GPL v2): Nguyen Van Khang — Email: k90421173@gmail.com"
+    ).format(version=get_addon_version())
 
 
 def _compat_script(**kwargs):
@@ -150,8 +145,8 @@ class _SpeechActivityTracker:
     """Tracks real-time NVDA speech & sound output across all synths (including googleTtsForNvda).
 
     Hooks `speech.pre_speech`, `speech.extensions.pre_speech`, `synthDriverHandler.pre_synthSpeak`,
-    `synthDriverHandler.synthDoneSpeaking`, `speech.speechCanceled`, and `nvwave.decide_playWaveFile`,
-    combined with a safety watchdog so acoustic speaker-ducking can never stick or miss utterances.
+    `synthDriverHandler.synthDoneSpeaking`, and `speech.speechCanceled`, combined with a safety
+    watchdog so acoustic speaker-ducking can never stick or miss utterances.
     """
 
     def __init__(self) -> None:
@@ -164,7 +159,7 @@ class _SpeechActivityTracker:
     def _try_register(self, ext_point: Any, handler: Callable) -> None:
         if ext_point is None or not hasattr(ext_point, "register"):
             return
-        for existing_ep, _ in self._hooks:
+        for existing_ep, _unused_handler in self._hooks:
             if existing_ep is ext_point:
                 return
         try:
@@ -326,8 +321,8 @@ else:
                 tools_menu = gui.mainFrame.sysTrayIcon.toolsMenu
                 self._tools_menu_item = tools_menu.Append(
                     wx.ID_ANY,
-                    _("Quay Video Streamer (&NVDA+V)..."),
-                    _("Mở bảng điều khiển quay video màn hình và Webcam Streamer"),
+                    _("NVDA Streamer Recorder (&NVDA+V)..."),
+                    _("Open the NVDA Streamer screen and webcam recording control hub"),
                 )
                 gui.mainFrame.sysTrayIcon.Bind(
                     wx.EVT_MENU,
@@ -351,9 +346,9 @@ else:
             tones.beep(740, 45)
             st = self._engine.state
             if st in (STATE_RECORDING, STATE_PAUSED):
-                ui.message(_("Phím quay: R dừng, P tạm dừng, T thời gian, Esc hủy"))
+                ui.message(_("Recorder layer: R stop, P pause, T time, Esc cancel"))
             else:
-                ui.message(_("Phím quay: R bắt đầu, W cam, K kiểm tra cam, M micro, N tách NVDA, U bảng menu, H trợ giúp"))
+                ui.message(_("Recorder layer: R start, W cam, K check cam, M mic, N NVDA isolation, U menu, H help"))
 
         def _exit_layer(self) -> None:
             self._layer_active = False
@@ -393,7 +388,7 @@ else:
                     return
 
                 tones.beep(220, 70)
-                ui.message(_("Phím không hợp lệ. Ấn NVDA+V rồi ấn H để xem danh sách phím đơn."))
+                ui.message(_("Unknown command key. Press NVDA+V then H to view the single-key list."))
             except Exception as exc:
                 try:
                     import logHandler
@@ -401,7 +396,7 @@ else:
                 except Exception:
                     pass
                 tones.beep(200, 120)
-                ui.message(f"Lỗi thực thi phím lệnh: {exc}")
+                ui.message(_("Command execution error: {error}").format(error=exc))
 
         # --- Single-Key Actions ---
         def _cmd_start_or_stop(self) -> None:
@@ -415,9 +410,11 @@ else:
             if not ff:
                 def _ask_install():
                     ans = safe_message_box(
-                        "Máy tính chưa có bộ mã hóa quay video FFmpeg.\n\n"
-                        "Bạn có muốn Add-on tự động tải và cài đặt ngay bây giờ không (chỉ cần tải 1 lần duy nhất)?",
-                        "Cài đặt bộ quay FFmpeg",
+                        _(
+                            "FFmpeg video encoder is not installed on this PC.\n\n"
+                            "Would you like the add-on to automatically download and install it now (one-time setup)?"
+                        ),
+                        _("Install FFmpeg Recorder"),
                         wx.YES_NO | wx.ICON_QUESTION,
                     )
                     if ans == wx.YES:
@@ -439,15 +436,18 @@ else:
             conf["webcamEnabled"] = new_val
             if new_val:
                 ff = find_ffmpeg_executable(conf.get("ffmpegCustomPath", ""), non_blocking_ui=True)
-                cam_label = ""
+                cam_name = None
                 if ff:
-                    vids, _ = list_dshow_devices(ff, non_blocking_ui=True)
+                    vids, _unused_audios = list_dshow_devices(ff, non_blocking_ui=True)
                     cam = resolve_preferred_webcam(vids, conf.get("webcamDevice", "auto"))
                     if cam:
-                        cam_label = f" ({cam['name']})"
-                ui.message(f"Đã bật góc Webcam Streamer{cam_label}.")
+                        cam_name = cam["name"]
+                if cam_name:
+                    ui.message(_("Streamer Webcam overlay enabled ({cam_name}).").format(cam_name=cam_name))
+                else:
+                    ui.message(_("Streamer Webcam overlay enabled."))
             else:
-                ui.message("Đã tắt góc Webcam Streamer.")
+                ui.message(_("Streamer Webcam overlay disabled."))
 
         def _cmd_cycle_corner(self) -> None:
             conf = self._get_conf()
@@ -455,7 +455,7 @@ else:
             idx = (CORNER_ORDER.index(cur) + 1) % len(CORNER_ORDER) if cur in CORNER_ORDER else 0
             nxt = CORNER_ORDER[idx]
             conf["webcamCorner"] = nxt
-            ui.message(f"Vị trí Webcam: {CORNER_LABELS[nxt]}.")
+            ui.message(_("Webcam position: {corner}.").format(corner=get_corner_label(nxt)))
 
         def _cmd_cycle_shape(self) -> None:
             conf = self._get_conf()
@@ -463,7 +463,7 @@ else:
             idx = (SHAPE_ORDER.index(cur) + 1) % len(SHAPE_ORDER) if cur in SHAPE_ORDER else 0
             nxt = SHAPE_ORDER[idx]
             conf["webcamShape"] = nxt
-            ui.message(f"Kiểu khung Webcam: {SHAPE_LABELS[nxt]}.")
+            ui.message(_("Webcam frame shape: {shape}.").format(shape=get_shape_label(nxt)))
 
         def _cmd_cycle_size(self) -> None:
             conf = self._get_conf()
@@ -471,18 +471,18 @@ else:
             idx = (SIZE_ORDER.index(cur) + 1) % len(SIZE_ORDER) if cur in SIZE_ORDER else 0
             nxt = SIZE_ORDER[idx]
             conf["webcamSize"] = nxt
-            ui.message(f"Kích thước Webcam: {SIZE_LABELS[nxt]}.")
+            ui.message(_("Webcam overlay size: {size}.").format(size=get_size_label(nxt)))
 
         def _cmd_check_webcam(self) -> None:
             if self._engine.state != STATE_IDLE:
-                ui.message("Chỉ kiểm tra thử góc mặt khi chưa bắt đầu quay.")
+                ui.message(_("Webcam framing check is only available before starting a recording."))
                 return
             conf = self._get_conf()
             ff = find_ffmpeg_executable(conf.get("ffmpegCustomPath", ""), non_blocking_ui=True)
             if not ff:
-                ui.message("Chưa có bộ mã hóa FFmpeg. Ấn NVDA+V rồi ấn F để cài tự động.")
+                ui.message(_("FFmpeg encoder is not installed. Press NVDA+V then F to auto-install."))
                 return
-            ui.message("Đang chụp thử và kiểm tra góc mặt, độ sáng Webcam vật lý, vui lòng giữ nguyên 1 giây...")
+            ui.message(_("Capturing test frames to check framing and lighting, please hold still for 1 second..."))
 
             def _bg():
                 report = check_webcam_framing_and_lighting(ff, conf.get("webcamDevice", "auto"))
@@ -495,16 +495,16 @@ else:
             new_val = not bool(conf.get("recordMic", True))
             conf["recordMic"] = new_val
             ui.message(
-                "Đã bật thu giọng nói Micro."
+                _("Microphone voiceover enabled.")
                 if new_val
-                else "Đã tắt thu Micro (Chỉ thu âm thanh gốc từ máy tính)."
+                else _("Microphone disabled (System audio only).")
             )
 
         def _cmd_toggle_sys_audio(self) -> None:
             conf = self._get_conf()
             new_val = not bool(conf.get("recordSystemAudio", True))
             conf["recordSystemAudio"] = new_val
-            ui.message("Đã bật thu âm thanh máy tính." if new_val else "Đã tắt thu âm thanh máy tính.")
+            ui.message(_("System audio capture enabled.") if new_val else _("System audio capture disabled."))
 
         def _cmd_cycle_nvda_isolation(self) -> None:
             conf = self._get_conf()
@@ -513,15 +513,15 @@ else:
             if excl and not duck:
                 conf["excludeNvdaAudio"] = True
                 conf["speakerMicDucking"] = True
-                ui.message("Chế độ tối đa Loa ngoài: Tách sạch NVDA khỏi máy tính và tự ngắt Micro khi NVDA đọc ra loa.")
+                ui.message(_("Speakers Max mode: NVDA excluded at kernel level and microphone auto-muted while NVDA speaks."))
             elif excl and duck:
                 conf["excludeNvdaAudio"] = False
                 conf["speakerMicDucking"] = False
-                ui.message("Đã tắt lọc tiếng NVDA: Video sẽ thu cả giọng đọc NVDA.")
+                ui.message(_("NVDA speech isolation off: NVDA speech will be included in the video."))
             else:
                 conf["excludeNvdaAudio"] = True
                 conf["speakerMicDucking"] = False
-                ui.message("Chế độ chuẩn Tai nghe: Tách sạch 100% tiếng NVDA khỏi âm thanh máy tính.")
+                ui.message(_("Headphones Standard mode: 100% of NVDA speech excluded from system audio."))
 
         def _cmd_open_folder(self) -> None:
             out_dir = get_effective_output_dir(self._get_conf())
@@ -530,9 +530,9 @@ else:
                     os.startfile(out_dir)
                 else:
                     subprocess.Popen(["xdg-open", out_dir])
-                ui.message(f"Đã mở thư mục lưu video: {os.path.basename(out_dir)}")
+                ui.message(_("Opened recordings folder: {folder}").format(folder=os.path.basename(out_dir)))
             except Exception as exc:
-                ui.message(f"Không mở được thư mục: {exc}")
+                ui.message(_("Unable to open folder: {error}").format(error=exc))
 
         def _cmd_open_settings(self) -> None:
             wx.CallAfter(open_standalone_settings, self._get_conf)
@@ -543,7 +543,7 @@ else:
         def _cmd_install_ffmpeg(self) -> None:
             existing = find_ffmpeg_executable(self._get_conf().get("ffmpegCustomPath", ""), non_blocking_ui=True)
             if existing:
-                ui.message("Bộ mã hóa FFmpeg đã có sẵn và sẵn sàng quay video!")
+                ui.message(_("FFmpeg encoder is already installed and ready to record!"))
                 return
             wx.CallAfter(trigger_ffmpeg_auto_install, gui.mainFrame)
 
@@ -552,17 +552,21 @@ else:
                 cb = self._saved_browse_cb
                 wx.CallAfter(cb)
             else:
-                ui.message("Hiện không ở trong chế độ duyệt web của NVDA.")
+                ui.message(_("Not currently in NVDA browse mode."))
 
         def _cmd_show_help(self) -> None:
+            help_text = _get_layer_help_text()
+            title = _("NVDA+V Shortcut Reference - NVDA Streamer Recorder v{version}").format(
+                version=get_addon_version()
+            )
             try:
-                ui.browseableMessage(LAYER_HELP_TEXT, _("Danh sách phím đơn NVDA+V - Quay Video Streamer v1.1.0"))
+                ui.browseableMessage(help_text, title)
             except Exception:
-                ui.message(LAYER_HELP_TEXT)
+                ui.message(help_text)
 
         def _cmd_cancel_layer(self) -> None:
             tones.beep(360, 45)
-            ui.message(_("Đã hủy lệnh."))
+            ui.message(_("Command cancelled."))
 
         # --- Notifications & Audio Cues ---
         def _notify_user(self, text: str, is_error: bool = False) -> None:
@@ -603,7 +607,7 @@ else:
 
         # --- Primary Global Gestures ---
         @_compat_script(
-            description=_("Kích hoạt lớp phím đơn Quay Video Streamer (Ấn NVDA+V rồi ấn R, P, T, W, G, C, Z, K, M, A, N, O, S, U, H)"),
+            description=_("Activate NVDA Streamer single-key command layer (press NVDA+V then R, P, T, W, G, C, Z, K, M, A, N, O, S, U, F, B, H)"),
             gesture="kb:NVDA+v",
             speakOnDemand=True,
         )
@@ -611,21 +615,21 @@ else:
             self._enter_layer(gesture)
 
         @_compat_script(
-            description=_("Bắt đầu hoặc Dừng quay video Streamer ngay lập tức"),
+            description=_("Start or stop Streamer video recording immediately"),
             gesture="kb:NVDA+shift+v",
         )
         def script_toggleRecordingImmediate(self, gesture):
             self._cmd_start_or_stop()
 
         @_compat_script(
-            description=_("Tạm dừng hoặc Tiếp tục phiên quay video hiện tại"),
+            description=_("Pause or resume current Streamer video recording"),
             gesture="kb:NVDA+alt+v",
         )
         def script_togglePauseImmediate(self, gesture):
             self._engine.toggle_pause()
 
         @_compat_script(
-            description=_("Đọc thời lượng đang quay, trạng thái Webcam vật lý và chế độ tách tiếng NVDA"),
+            description=_("Report recording duration, physical webcam status, and NVDA audio isolation mode"),
             gesture="kb:NVDA+control+v",
             speakOnDemand=True,
         )

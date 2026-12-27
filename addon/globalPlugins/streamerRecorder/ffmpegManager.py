@@ -15,6 +15,8 @@ import urllib.request
 import zipfile
 from typing import Callable, Dict, List, Optional, Tuple
 
+from .i18n import _
+
 IS_WINDOWS = sys.platform == "win32"
 CREATE_NO_WINDOW = 0x08000000 if IS_WINDOWS else 0
 
@@ -203,7 +205,7 @@ def download_ffmpeg_async(
                                     milestone = (pct // 20) * 20
                                     if milestone > last_milestone and milestone in (20, 40, 60, 80):
                                         last_milestone = milestone
-                                        on_progress(pct, f"Đang tải bộ quay FFmpeg: {pct}%")
+                                        on_progress(pct, _("Downloading FFmpeg encoder: {pct}%").format(pct=pct))
                     downloaded = True
                     break
                 except Exception as exc:
@@ -211,10 +213,15 @@ def download_ffmpeg_async(
                     continue
 
             if not downloaded:
-                on_complete(False, f"Không thể tải tự động FFmpeg ({last_err}). Vui lòng kiểm tra kết nối mạng.")
+                on_complete(
+                    False,
+                    _("Unable to automatically download FFmpeg ({error}). Please check your internet connection.").format(
+                        error=last_err
+                    ),
+                )
                 return
 
-            on_progress(90, "Đang giải nén bộ mã hóa FFmpeg...")
+            on_progress(90, _("Extracting FFmpeg encoder..."))
             extracted = False
             with zipfile.ZipFile(tmp_zip, "r") as zf:
                 for member in zf.infolist():
@@ -226,12 +233,12 @@ def download_ffmpeg_async(
                         break
 
             if not extracted or not os.path.isfile(dest_exe):
-                on_complete(False, "Tệp tải về không chứa ffmpeg.exe hợp lệ.")
+                on_complete(False, _("Downloaded archive does not contain a valid ffmpeg.exe."))
                 return
 
             on_complete(True, dest_exe)
         except Exception as exc:
-            on_complete(False, f"Lỗi khi cài đặt FFmpeg: {exc}")
+            on_complete(False, _("Error installing FFmpeg: {error}").format(error=exc))
         finally:
             try:
                 if os.path.exists(tmp_zip):
@@ -469,7 +476,7 @@ def analyze_webcam_frames_rgb(
     """Pure-Python lighting & framing analyzer designed for blind NVDA streamers."""
     expected_len = width * height * 3
     if len(frame1_rgb) < expected_len:
-        return "Không đọc được dữ liệu hình ảnh từ Webcam."
+        return _("Unable to read image frames from webcam.")
 
     total_lum = 0.0
     n_px = width * height
@@ -510,52 +517,58 @@ def analyze_webcam_frames_rgb(
     pct_bright = int(round((avg_lum / 255.0) * 100))
 
     if avg_lum < 10.0:
-        return (
-            f"Cảnh báo ({cam_name}): Khung hình đang tối đen (độ sáng dưới 4%). "
-            "Hãy kiểm tra xem nắp gạt che riêng tư trên Webcam có đang đóng không hoặc bật thêm đèn."
-        )
+        return _(
+            "Warning ({cam_name}): Frame is completely dark (brightness below 4%). "
+            "Check whether your webcam privacy shutter is closed or turn on room lighting."
+        ).format(cam_name=cam_name)
 
     if avg_lum < 42.0:
-        light_msg = f"Ánh sáng hơi tối ({pct_bright}%), nên bật thêm đèn trước mặt để hình ảnh rõ nét hơn."
+        light_msg = _("Lighting is dim ({pct}%). Adding front lighting will improve clarity.").format(pct=pct_bright)
     elif avg_lum > 222.0:
-        light_msg = f"Ánh sáng đang bị chói lóa ({pct_bright}%), hãy tránh ngồi quay lưng trực tiếp vào cửa sổ nắng gắt."
+        light_msg = _("Lighting is overexposed ({pct}%). Avoid sitting directly in front of bright sunlight.").format(pct=pct_bright)
     else:
-        light_msg = f"Ánh sáng rất tốt ({pct_bright}%)."
+        light_msg = _("Lighting is well balanced ({pct}%).").format(pct=pct_bright)
 
     if sum_w < 150.0:
-        pos_msg = "Khung hình ổn định. Bạn có thể hơi nghiêng nhẹ đầu rồi bấm kiểm tra lại để xác định chính xác tâm khuôn mặt."
+        pos_msg = _("Image is steady. Tilt your head slightly and run the check again to confirm face centering.")
     else:
         cx_norm = (sum_wx / sum_w) / float(width)
         cy_norm = (sum_wy / sum_w) / float(height)
-        horiz = "chính giữa theo chiều ngang"
-        if cx_norm < 0.34 or cx_norm > 0.66:
-            horiz = "hơi lệch sang một bên, hãy dịch nhẹ vào giữa màn hình"
+        horiz_ok = 0.34 <= cx_norm <= 0.66
+        horiz = _("horizontally centered") if horiz_ok else _("slightly off-center horizontally; shift slightly toward the center")
 
-        vert = "tầm cao vừa đẹp"
+        vert_ok = True
+        vert = _("good vertical height")
         if cy_norm < 0.25:
-            vert = "đầu hơi sát mép trên camera, hãy hạ nhẹ góc màn hình xuống"
+            vert_ok = False
+            vert = _("head is close to the top edge; tilt the screen slightly down")
         elif cy_norm > 0.72:
-            vert = "hình hơi thấp gần mép dưới, hãy nâng nhẹ góc camera lên"
+            vert_ok = False
+            vert = _("framing is low near the bottom edge; tilt the camera slightly up")
 
-        if "chính giữa" in horiz and "vừa đẹp" in vert:
-            pos_msg = "Vị trí ngồi đã cân đối ngay chính giữa khung hình Streamer!"
+        if horiz_ok and vert_ok:
+            pos_msg = _("You are well-centered inside the Streamer webcam frame!")
         else:
-            pos_msg = f"Vị trí khung hình: {horiz}, {vert}."
+            pos_msg = _("Framing: {horiz}, {vert}.").format(horiz=horiz, vert=vert)
 
-    return f"Đã nhận {cam_name} hoạt động tốt! {light_msg} {pos_msg}"
+    return _("{cam_name} is active and working! {light_msg} {pos_msg}").format(
+        cam_name=cam_name,
+        light_msg=light_msg,
+        pos_msg=pos_msg,
+    )
 
 
 def check_webcam_framing_and_lighting(ffmpeg_path: str, webcam_alt_or_name: str) -> str:
     """Capture 6 warmup frames at 10fps (~0.6s auto-exposure settle) and report spoken guidance."""
     if not ffmpeg_path:
-        return "Chưa cài đặt bộ mã hóa FFmpeg. Hãy cài đặt trong menu NVDA+V trước."
+        return _("FFmpeg is not installed yet. Install it first from the NVDA+V menu.")
 
-    videos, _ = list_dshow_devices(ffmpeg_path)
+    videos, _unused_audios = list_dshow_devices(ffmpeg_path)
     cam = resolve_preferred_webcam(videos, webcam_alt_or_name)
     if cam is None:
-        return (
-            "Không tìm thấy Webcam vật lý nào trên Windows DirectShow. "
-            "Hãy kiểm tra nút bật Camera trên bàn phím hoặc quyền Camera trong Windows Settings > Privacy > Camera."
+        return _(
+            "No physical webcam was found via Windows DirectShow. "
+            "Check your keyboard camera switch or Windows Settings > Privacy > Camera permissions."
         )
 
     w, h = 96, 72
@@ -589,11 +602,13 @@ def check_webcam_framing_and_lighting(ffmpeg_path: str, webcam_alt_or_name: str)
                 f_prev = raw[(n_frames - 2) * frame_bytes : (n_frames - 1) * frame_bytes] if n_frames >= 2 else None
                 return analyze_webcam_frames_rgb(f_last, f_prev, w, h, cam_name=cam["name"])
         except subprocess.TimeoutExpired:
-            return f"Webcam ({cam['name']}) phản hồi quá lâu. Vui lòng kiểm tra dây cáp hoặc khởi động lại ứng dụng đang giữ Camera."
+            return _(
+                "Webcam ({cam_name}) took too long to respond. Check the cable or close apps currently using the camera."
+            ).format(cam_name=cam["name"])
         except Exception:
             continue
 
-    return (
-        f"Đã tìm thấy {cam['name']} nhưng không thể mở hình ảnh. "
-        "Có thể ứng dụng khác (như Zoom, Teams, Camera, trình duyệt) đang chiếm độc quyền Webcam."
-    )
+    return _(
+        "Detected {cam_name}, but could not open the video stream. "
+        "Another app (such as Zoom, Teams, Camera, or a browser) may be using it exclusively."
+    ).format(cam_name=cam["name"])

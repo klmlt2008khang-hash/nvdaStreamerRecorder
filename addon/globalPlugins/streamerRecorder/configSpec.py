@@ -4,7 +4,9 @@
 import json
 import os
 import threading
-from typing import Any, Dict
+from typing import Any, Dict, Optional
+
+from .i18n import N_, _
 
 CONF_SECTION = "streamerRecorder"
 
@@ -172,7 +174,7 @@ class PluginConfigStore:
             return key in self._cache or key in DEFAULT_SETTINGS
 
 
-_GLOBAL_STORE: PluginConfigStore | None = None
+_GLOBAL_STORE: Optional[PluginConfigStore] = None
 
 
 def get_plugin_config() -> PluginConfigStore:
@@ -183,44 +185,83 @@ def get_plugin_config() -> PluginConfigStore:
 
 
 CORNER_LABELS = {
-    "bottom_right": "Góc dưới bên phải",
-    "bottom_left": "Góc dưới bên trái",
-    "top_right": "Góc trên bên phải",
-    "top_left": "Góc trên bên trái",
+    "bottom_right": N_("Bottom-right corner"),
+    "bottom_left": N_("Bottom-left corner"),
+    "top_right": N_("Top-right corner"),
+    "top_left": N_("Top-left corner"),
 }
 
 CORNER_ORDER = ["bottom_right", "bottom_left", "top_left", "top_right"]
 
 SHAPE_LABELS = {
-    "circle": "Hình tròn Streamer (Bubble)",
-    "rounded": "Hình chữ nhật bo góc (16:9)",
-    "rect": "Hình chữ nhật viền phẳng (16:9)",
+    "circle": N_("Streamer circle (Bubble)"),
+    "rounded": N_("Rounded rectangle (16:9)"),
+    "rect": N_("Flat rectangle (16:9)"),
 }
 
 SHAPE_ORDER = ["circle", "rounded", "rect"]
 
 SIZE_LABELS = {
-    "small": "Nhỏ gọn (18%)",
-    "medium": "Vừa chuẩn Streamer (24%)",
-    "large": "Lớn rõ nét (32%)",
+    "small": N_("Compact (18%)"),
+    "medium": N_("Standard Streamer (24%)"),
+    "large": N_("Large & bold (32%)"),
 }
 
 SIZE_ORDER = ["small", "medium", "large"]
 
 BORDER_COLORS_RGB = {
-    "cyan": ((0, 229, 255), "Xanh Cyan Neon"),
-    "red": ((255, 59, 92), "Đỏ Live Stream"),
-    "gold": ((255, 213, 79), "Vàng Hoàng Kim"),
-    "white": ((255, 255, 255), "Trắng Tinh"),
-    "green": ((0, 230, 118), "Xanh Lá Nổi Bật"),
-    "none": ((0, 0, 0), "Không viền"),
+    "cyan": ((0, 229, 255), N_("Neon Cyan")),
+    "red": ((255, 59, 92), N_("Live Stream Red")),
+    "gold": ((255, 213, 79), N_("Golden Yellow")),
+    "white": ((255, 255, 255), N_("Pure White")),
+    "green": ((0, 230, 118), N_("Vibrant Green")),
+    "none": ((0, 0, 0), N_("No border")),
 }
 
 QUALITY_LABELS = {
-    "balanced": "Tiêu chuẩn (Nhẹ máy, tiết kiệm dung lượng)",
-    "high": "Cao Full HD (Sắc nét - Khuyên dùng)",
-    "ultra": "Siêu nét Studio (Chất lượng tối đa)",
+    "balanced": N_("Balanced (Lightweight, smaller files)"),
+    "high": N_("High Full HD (Sharp - Recommended)"),
+    "ultra": N_("Ultra Studio (Maximum quality)"),
 }
+
+
+def get_corner_label(key: str) -> str:
+    return _(CORNER_LABELS.get(key, key))
+
+
+def get_shape_label(key: str) -> str:
+    return _(SHAPE_LABELS.get(key, key))
+
+
+def get_size_label(key: str) -> str:
+    return _(SIZE_LABELS.get(key, key))
+
+
+def get_border_color_label(key: str) -> str:
+    entry = BORDER_COLORS_RGB.get(key)
+    return _(entry[1]) if entry is not None else key
+
+
+def get_quality_label(key: str) -> str:
+    return _(QUALITY_LABELS.get(key, key))
+
+
+def get_addon_version() -> str:
+    """Return the add-on version string from manifest.ini without duplicating constants."""
+    manifest_path = os.path.abspath(
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "manifest.ini")
+    )
+    try:
+        with open(manifest_path, "r", encoding="utf-8") as fp:
+            for line in fp:
+                stripped = line.strip()
+                if stripped.startswith("version") and "=" in stripped:
+                    val = stripped.split("=", 1)[1].strip().strip('"').strip("'")
+                    if val:
+                        return val
+    except OSError:
+        pass
+    return "1.2.0"
 
 
 def get_default_recordings_dir() -> str:

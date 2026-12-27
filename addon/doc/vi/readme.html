@@ -269,7 +269,9 @@
       <div class="founder-strip">
         <strong>Nhà sáng lập:</strong> Nguyễn Văn Khang &nbsp;|&nbsp;
         <strong>Trợ giúp:</strong> k90421173@gmail.com &nbsp;|&nbsp;
-        <strong>Phiên bản:</strong> 1.1.0
+        <strong>Phiên bản:</strong> 1.2.0 &nbsp;|&nbsp;
+        <strong>NVDA:</strong> 2023.1.0 – 2026.3.3+ &nbsp;|&nbsp;
+        <strong>Giấy phép:</strong> GPL v2
       </div>
     </header>
 
@@ -350,14 +352,15 @@
     </section>
 
     <section id="sec-shortcuts">
-      <h2>3. Hệ Thống Phím Lệnh Chuẩn Hóa</h2>
+      <h2>3. Hệ Thống Phím Lệnh &amp; Điều Hướng Chuẩn Hóa</h2>
+      <p>Bạn có thể mở nhanh qua menu <strong>Công cụ &rarr; Quay Video Streamer NVDA (NVDA+V)...</strong>, chỉnh cài đặt cố định tại <strong>NVDA &rarr; Tùy chọn &rarr; Cài đặt &rarr; Quay Video Streamer NVDA</strong>, hoặc đổi phím tắt trong <strong>Quản lý thao tác (Input Gestures) &rarr; Quay Video Streamer NVDA</strong>. Toàn bộ giao diện tự động hiển thị Tiếng Việt hoặc Tiếng Anh theo ngôn ngữ NVDA.</p>
       <p>Người dùng nhấn tổ hợp <kbd>NVDA + V</kbd> rồi thả tay (hệ thống phát âm bíp ngắn xác nhận), sau đó bấm <strong>một phím đơn</strong> bên dưới để kích hoạt tức thì chức năng tương ứng:</p>
 
       <table>
         <thead>
           <tr>
-            <th style="width: 24%;">Phím lệnh đơn</th>
-            <th style="width: 76%;">Chức năng thực thi &amp; Phản hồi giọng nói</th>
+            <th scope="col" style="width: 24%;">Phím lệnh đơn</th>
+            <th scope="col" style="width: 76%;">Chức năng thực thi &amp; Phản hồi giọng nói</th>
           </tr>
         </thead>
         <tbody>
@@ -424,7 +427,7 @@
 
       <div class="step-block">
         <span class="step-badge">1</span>
-        <div><strong>Cài đặt gói bổ trợ:</strong> Giải nén gói phát hành và kích hoạt tệp <code>nvdaStreamerRecorder-1.1.0.nvda-addon</code>, chọn xác nhận cài đặt và khởi động lại NVDA để nạp mô-đun toàn cục.</div>
+        <div><strong>Cài đặt gói bổ trợ:</strong> Cài trực tiếp từ <strong>Cửa hàng Add-on chính thức của NVDA</strong> hoặc kích hoạt tệp <code>nvdaStreamerRecorder-1.2.0.nvda-addon</code>, xác nhận cài đặt và khởi động lại NVDA để nạp mô-đun toàn cục.</div>
       </div>
       <div class="step-block">
         <span class="step-badge">2</span>
@@ -440,9 +443,20 @@
       </div>
     </section>
 
-    <section id="sec-help-support">
-      <h2>5. Trợ Giúp Kỹ Thuật, Nguồn Tham Chiếu &amp; Xác Nhận Sáng Lập</h2>
+    <section id="sec-changelog">
+      <h2>5. Lịch Sử Cập Nhật &amp; Khắc Phục Sự Cố</h2>
       <ul>
+        <li><strong>Phiên bản 1.2.0:</strong> Chuẩn hóa và đồng bộ 100% tên chức năng, bảng thao tác Input Gestures, menu Công cụ, Cài đặt NVDA, Bảng điều khiển Studio, phản hồi giọng nói và trợ giúp sang song ngữ Tiếng Anh &amp; Tiếng Việt (220 chuỗi dịch gettext trong <code>locale/vi</code>), nâng cấp tài liệu Tiếng Anh, bổ sung tương thích Python 3.7+ (NVDA 2023.1+) và kiểm định NVDA 2026.3.3.</li>
+        <li><strong>Phiên bản 1.1.0:</strong> Nhận diện chuẩn xác Webcam vật lý trên FFmpeg 9.1+, sửa lỗi cờ WASAPI Process Loopback (<code>0x88890021</code>) thu sạch 100% âm thanh máy tính với 0% tiếng NVDA, và cảm biến đỉnh WASAPI theo PID cho mọi bộ đọc (kể cả Google TTS).</li>
+        <li><strong>Phiên bản 1.0.3 – 1.0.5:</strong> Tương thích FFmpeg 8/9+, khởi tạo ống âm thanh tức thì và bổ sung chứng nhận trợ giúp chính thức.</li>
+      </ul>
+      <p><strong>Mẹo xử lý nhanh:</strong> Nếu Webcam báo bận khi bắt đầu quay, hãy đóng ứng dụng khác đang giữ Camera (Zoom, Teams, Camera, trình duyệt) hoặc kiểm tra quyền <em>Settings &rarr; Privacy &amp; security &rarr; Camera</em>; Add-on tự động chuyển sang quay toàn màn hình để phiên quay không bị gián đoạn.</p>
+    </section>
+
+    <section id="sec-help-support">
+      <h2>6. Trợ Giúp Kỹ Thuật, Nguồn Tham Chiếu &amp; Xác Nhận Sáng Lập</h2>
+      <ul>
+        <li><strong>Mã nguồn &amp; Giấy phép GPL v2:</strong> <a href="https://github.com/klmlt2008khang-hash/nvdaStreamerRecorder">https://github.com/klmlt2008khang-hash/nvdaStreamerRecorder</a></li>
         <li><strong>NV Access — NVDA Developer Guide:</strong> <a href="https://download.nvaccess.org/documentation/developerGuide.html">https://download.nvaccess.org/documentation/developerGuide.html</a></li>
         <li><strong>Microsoft Win32 Core Audio (ActivateAudioInterfaceAsync):</strong> <a href="https://learn.microsoft.com/en-us/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-activateaudiointerfaceasync">https://learn.microsoft.com/en-us/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-activateaudiointerfaceasync</a></li>
         <li><strong>FFmpeg Desktop Capture &amp; Windows Display Affinity:</strong> <a href="https://trac.ffmpeg.org/wiki/Capture/Desktop">https://trac.ffmpeg.org/wiki/Capture/Desktop</a> &nbsp;|&nbsp; <a href="https://www.ioactive.com/signal-windows-desktop-contentprotection-bypass/">https://www.ioactive.com/signal-windows-desktop-contentprotection-bypass/</a></li>

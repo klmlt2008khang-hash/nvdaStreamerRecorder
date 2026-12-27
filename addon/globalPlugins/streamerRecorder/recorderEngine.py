@@ -13,10 +13,11 @@ from typing import Callable, Deque, Dict, List, Optional, Tuple
 
 from .configSpec import (
     BORDER_COLORS_RGB,
-    CORNER_LABELS,
-    SHAPE_LABELS,
+    get_corner_label,
     get_effective_output_dir,
+    get_shape_label,
 )
+from .i18n import _
 from .ffmpegManager import (
     _hidden_popen_kwargs,
     build_encoder_quality_args,
@@ -128,8 +129,8 @@ class StreamerRecorderEngine:
         self._accumulated_seconds: float = 0.0
         self._segment_start_mono: Optional[float] = None
 
-        self.active_isolation_summary: str = "Chưa kích hoạt"
-        self.active_webcam_summary: str = "Tắt"
+        self.active_isolation_summary: str = _("Not active")
+        self.active_webcam_summary: str = _("Off")
         self.last_saved_video: Optional[str] = None
 
     def _get_cache_root(self) -> str:
@@ -160,39 +161,47 @@ class StreamerRecorderEngine:
             if st == STATE_IDLE:
                 conf = self._get_conf()
                 ff = find_ffmpeg_executable(conf.get("ffmpegCustomPath", ""), non_blocking_ui=True)
-                cam_note = "Tắt"
+                cam_note = _("Off")
                 if conf.get("webcamEnabled", True) and ff:
-                    videos, _ = list_dshow_devices(ff, non_blocking_ui=True)
+                    videos, _unused_audios = list_dshow_devices(ff, non_blocking_ui=True)
                     cam = resolve_preferred_webcam(videos, conf.get("webcamDevice", "auto"))
-                    cam_note = f"Sẵn sàng ({cam['name']})" if cam else "Đang quét hoặc chưa thấy Webcam"
-                return (
-                    f"Sẵn sàng quay. Webcam: {cam_note}. "
-                    "Nhấn NVDA+V rồi R để quay ngay, hoặc NVDA+Shift+V."
-                )
+                    cam_note = _("Ready ({cam_name})").format(cam_name=cam["name"]) if cam else _("Scanning or no webcam detected")
+                return _(
+                    "Ready to record. Webcam: {cam_note}. "
+                    "Press NVDA+V then R, or press NVDA+Shift+V to start."
+                ).format(cam_note=cam_note)
             if st == STATE_COUNTDOWN:
-                return "Trạng thái: Đang đếm ngược chuẩn bị quay."
+                return _("Status: Countdown in progress.")
             if st == STATE_PAUSED:
-                return (
-                    f"Trạng thái: Đang tạm dừng ở {elapsed}. "
-                    f"Webcam: {self.active_webcam_summary}. Âm thanh: {self.active_isolation_summary}."
+                return _(
+                    "Status: Paused at {elapsed}. "
+                    "Webcam: {webcam}. Audio: {audio}."
+                ).format(
+                    elapsed=elapsed,
+                    webcam=self.active_webcam_summary,
+                    audio=self.active_isolation_summary,
                 )
             if st == STATE_FINALIZING:
-                return "Trạng thái: Đang đóng gói và lưu tệp video MP4..."
-            return (
-                f"Đang quay video: {elapsed}. "
-                f"Webcam: {self.active_webcam_summary}. Âm thanh: {self.active_isolation_summary}."
+                return _("Status: Finalizing and saving MP4 video file...")
+            return _(
+                "Recording video: {elapsed}. "
+                "Webcam: {webcam}. Audio: {audio}."
+            ).format(
+                elapsed=elapsed,
+                webcam=self.active_webcam_summary,
+                audio=self.active_isolation_summary,
             )
 
     def start_recording(self) -> None:
         with self._lock:
             if self.state != STATE_IDLE:
-                self._notify("Hiện đang trong phiên quay video rồi.", False)
+                self._notify(_("A recording session is already in progress."), False)
                 return
             conf = self._get_conf()
             ffmpeg_path = find_ffmpeg_executable(conf.get("ffmpegCustomPath", ""), non_blocking_ui=True)
             if not ffmpeg_path:
                 self._notify(
-                    "Chưa tìm thấy bộ mã hóa FFmpeg. Hãy nhấn NVDA+V rồi ấn F để cài đặt tự động FFmpeg.",
+                    _("FFmpeg encoder was not found. Press NVDA+V then F to install FFmpeg automatically."),
                     True,
                 )
                 return
@@ -211,12 +220,12 @@ class StreamerRecorderEngine:
     def _countdown_and_launch(self, ffmpeg_path: str, conf: dict, countdown: int) -> None:
         try:
             if countdown > 0:
-                self._notify(f"Chuẩn bị quay sau {countdown} giây...", False)
-                for _ in range(countdown, 0, -1):
+                self._notify(_("Recording starts in {seconds} seconds...").format(seconds=countdown), False)
+                for _tick in range(countdown, 0, -1):
                     if self._cancel_countdown.is_set():
                         with self._lock:
                             self.state = STATE_IDLE
-                        self._notify("Đã hủy đếm ngược quay video.", False)
+                        self._notify(_("Recording countdown cancelled."), False)
                         return
                     if conf.get("soundCues", True):
                         self._play_cue("tick")
@@ -245,24 +254,27 @@ class StreamerRecorderEngine:
                 with self._lock:
                     self.state = STATE_IDLE
                 self._cleanup_session_dir()
-                self._notify(f"Không thể bắt đầu quay: {err_msg}", True)
+                self._notify(_("Unable to start recording: {error}").format(error=err_msg), True)
                 return
 
             if conf.get("soundCues", True):
                 self._play_cue("start")
             self._notify(
-                f"Đã bắt đầu quay video! Webcam: {self.active_webcam_summary}. Âm thanh: {self.active_isolation_summary}.",
+                _("Recording started! Webcam: {webcam}. Audio: {audio}.").format(
+                    webcam=self.active_webcam_summary,
+                    audio=self.active_isolation_summary,
+                ),
                 False,
             )
         except Exception as exc:
             with self._lock:
                 self.state = STATE_IDLE
-            self._notify(f"Lỗi khởi tạo phiên quay: {exc}", True)
+            self._notify(_("Failed to initialize recording session: {error}").format(error=exc), True)
 
     def _resolve_webcam_entry(self, ffmpeg_path: str, conf: dict) -> Optional[Dict[str, str]]:
         if not conf.get("webcamEnabled", True):
             return None
-        videos, _ = list_dshow_devices(ffmpeg_path)
+        videos, _unused_audios = list_dshow_devices(ffmpeg_path)
         return resolve_preferred_webcam(videos, conf.get("webcamDevice", "auto"))
 
     def _start_new_segment(
@@ -298,14 +310,18 @@ class StreamerRecorderEngine:
             mask_png, border_png = generate_streamer_overlay_pngs(
                 overlays_dir, pip_w, pip_h, shape, b_color_key, b_rgb
             )
-            corner_lbl = CORNER_LABELS.get(conf.get("webcamCorner", "bottom_right"), "Góc dưới bên phải")
-            shape_lbl = SHAPE_LABELS.get(shape, shape)
-            self.active_webcam_summary = f"Bật ({cam_info[1]}, {shape_lbl}, {corner_lbl})"
+            corner_lbl = get_corner_label(conf.get("webcamCorner", "bottom_right"))
+            shape_lbl = get_shape_label(shape)
+            self.active_webcam_summary = _("On ({cam_name}, {shape}, {corner})").format(
+                cam_name=cam_info[1],
+                shape=shape_lbl,
+                corner=corner_lbl,
+            )
         else:
             if conf.get("webcamEnabled", True) and not force_disable_webcam:
-                self.active_webcam_summary = "Không tìm thấy Webcam vật lý (Quay toàn màn hình)"
+                self.active_webcam_summary = _("No physical webcam found (Full screen only)")
             else:
-                self.active_webcam_summary = "Tắt góc Cam"
+                self.active_webcam_summary = _("Webcam overlay off")
 
         # 2. Initialize WASAPI Audio Pipes (System Audio excluding NVDA + Microphone)
         sys_streamer: Optional[WasapiPipeStreamer] = None
@@ -325,16 +341,16 @@ class StreamerRecorderEngine:
 
             if sys_streamer.start_and_wait_ready():
                 if sys_streamer.actual_mode == "process_loopback":
-                    isolation_notes.append("Âm thanh máy tính sạch 100% không tiếng NVDA")
+                    isolation_notes.append(_("Clean system audio (100% NVDA speech excluded)"))
                 elif sys_streamer.actual_mode == "endpoint_gated":
-                    isolation_notes.append("Âm thanh máy tính tự ngắt tiếng NVDA")
+                    isolation_notes.append(_("System audio (NVDA speech auto-gated)"))
                 else:
-                    isolation_notes.append("Thu toàn bộ âm thanh máy tính")
+                    isolation_notes.append(_("Full system audio"))
             else:
-                err_detail = sys_streamer.init_error or "Không có thiết bị loa đầu ra"
+                err_detail = sys_streamer.init_error or _("No active speaker output device")
                 sys_streamer.stop()
                 sys_streamer = None
-                isolation_notes.append(f"Không thu được âm thanh máy ({err_detail})")
+                isolation_notes.append(_("System audio unavailable ({error})").format(error=err_detail))
 
         if conf.get("recordMic", True) and IS_WINDOWS:
             mic_pref = (conf.get("micDevice") or "wasapi_default").strip()
@@ -347,21 +363,21 @@ class StreamerRecorderEngine:
                 )
                 if mic_streamer.start_and_wait_ready():
                     if duck_gate is not None:
-                        isolation_notes.append("Micro chống vọng Loa ngoài")
+                        isolation_notes.append(_("Microphone (Speakers anti-echo ducking)"))
                     else:
-                        isolation_notes.append("Micro bật")
+                        isolation_notes.append(_("Microphone on"))
                 else:
                     mic_streamer.stop()
                     mic_streamer = None
             else:
-                _, audios = list_dshow_devices(ffmpeg_path)
+                _unused_videos, audios = list_dshow_devices(ffmpeg_path)
                 for a in audios:
                     if mic_pref in (a["alt"], a["name"]):
                         dshow_mic_id = a["alt"]
-                        isolation_notes.append(f"Micro {a['name']}")
+                        isolation_notes.append(_("Microphone {name}").format(name=a["name"]))
                         break
 
-        self.active_isolation_summary = ", ".join(isolation_notes) if isolation_notes else "Không thu âm"
+        self.active_isolation_summary = ", ".join(isolation_notes) if isolation_notes else _("Audio muted")
 
         # 3. Assemble FFmpeg inputs & filter_complex (100% compatible with FFmpeg 5/6/7/8/9+)
         # Note: `-loglevel info -nostats` prints startup stream headers ("Output #0" / "Press [q]")
@@ -498,7 +514,7 @@ class StreamerRecorderEngine:
             cmd.extend(["-map", "[aout]"])
 
         use_hw = bool(conf.get("hardwareEncoder", True)) and not force_software_encoder
-        encoder, _ = select_best_h264_encoder(ffmpeg_path, allow_hw=use_hw)
+        encoder, _unused_flags = select_best_h264_encoder(ffmpeg_path, allow_hw=use_hw)
         cmd.extend(build_encoder_quality_args(encoder, conf.get("videoQuality", "high")))
         cmd.extend(["-g", str(fps * 2)])
 
@@ -568,7 +584,9 @@ class StreamerRecorderEngine:
                         force_software_encoder=force_software_encoder,
                     )
                 self._notify(
-                    f"Webcam ({cam_info[1]}) đang bận bởi ứng dụng khác hoặc không phản hồi, chuyển sang quay màn hình không góc Cam.",
+                    _("Webcam ({cam_name}) is busy in another app or unresponsive; switching to screen-only recording.").format(
+                        cam_name=cam_info[1]
+                    ),
                     False,
                 )
                 return self._start_new_segment(
@@ -639,7 +657,7 @@ class StreamerRecorderEngine:
             self._sys_streamer.stop()
         if self._mic_streamer:
             self._mic_streamer.stop()
-        self._notify("Bộ mã hóa dừng đột ngột, đang tự động cứu và lưu video đã quay...", True)
+        self._notify(_("Encoder stopped unexpectedly; recovering and saving recorded video..."), True)
         self._finalize_segments_to_mp4()
 
     def _stop_active_segment_processes(self) -> None:
@@ -694,29 +712,32 @@ class StreamerRecorderEngine:
         elif st == STATE_PAUSED:
             ffmpeg_path = find_ffmpeg_executable(conf.get("ffmpegCustomPath", ""), non_blocking_ui=True)
             if not ffmpeg_path:
-                self._notify("Không tìm thấy FFmpeg để tiếp tục quay.", True)
+                self._notify(_("FFmpeg was not found to resume recording."), True)
                 return
             threading.Thread(target=self._do_resume, args=(ffmpeg_path, conf), daemon=True).start()
         else:
-            self._notify("Chỉ có thể tạm dừng hoặc tiếp tục khi đang trong phiên quay video.", False)
+            self._notify(_("Pause or resume is only available during an active recording."), False)
 
     def _do_pause(self, conf: dict) -> None:
         self._stop_active_segment_processes()
         if conf.get("soundCues", True):
             self._play_cue("pause")
         elapsed = format_duration_hms(self.get_elapsed_seconds())
-        self._notify(f"Đã tạm dừng quay tại {elapsed}. Nhấn NVDA+Alt+V hoặc mở NVDA+V để tiếp tục.", False)
+        self._notify(
+            _("Recording paused at {elapsed}. Press NVDA+Alt+V or open NVDA+V to resume.").format(elapsed=elapsed),
+            False,
+        )
 
     def _do_resume(self, ffmpeg_path: str, conf: dict) -> None:
         ok, err = self._start_new_segment(ffmpeg_path, conf, allow_webcam_retry=True)
         if ok:
             if conf.get("soundCues", True):
                 self._play_cue("resume")
-            self._notify("Đã tiếp tục quay video!", False)
+            self._notify(_("Recording resumed!"), False)
         else:
             with self._lock:
                 self.state = STATE_PAUSED
-            self._notify(f"Không thể tiếp tục quay: {err}", True)
+            self._notify(_("Unable to resume recording: {error}").format(error=err), True)
 
     def stop_recording(self, wait_sync: bool = False) -> None:
         with self._lock:
@@ -724,7 +745,7 @@ class StreamerRecorderEngine:
                 self._cancel_countdown.set()
                 return
             if self.state not in (STATE_RECORDING, STATE_PAUSED):
-                self._notify("Hiện không có phiên quay video nào đang chạy.", False)
+                self._notify(_("No recording session is currently active."), False)
                 return
             self.state = STATE_FINALIZING
 
@@ -742,7 +763,7 @@ class StreamerRecorderEngine:
         self._stop_active_segment_processes()
         if conf.get("soundCues", True):
             self._play_cue("stop")
-        self._notify("Đang hoàn tất và lưu tệp video MP4...", False)
+        self._notify(_("Finalizing and saving MP4 video file..."), False)
         self._finalize_segments_to_mp4()
 
     def _finalize_segments_to_mp4(self) -> None:
@@ -757,7 +778,7 @@ class StreamerRecorderEngine:
             with self._lock:
                 self.state = STATE_IDLE
             self._cleanup_session_dir()
-            self._notify("Không có dữ liệu video hợp lệ để lưu.", True)
+            self._notify(_("No valid video data was captured to save."), True)
             return
 
         try:
@@ -805,17 +826,19 @@ class StreamerRecorderEngine:
                 self.last_saved_video = final_mp4
                 self._cleanup_session_dir()
                 fname = os.path.basename(final_mp4)
-                self._notify(f"Đã lưu video thành công: {fname}", False)
+                self._notify(_("Video saved successfully: {filename}").format(filename=fname), False)
             else:
                 fallback_ts = final_mp4[:-4] + ".ts"
                 shutil.copy2(valid_segs[0], fallback_ts)
                 self.last_saved_video = fallback_ts
                 self._notify(
-                    f"Đã lưu bản ghi an toàn tại: {os.path.basename(fallback_ts)}",
+                    _("Saved fallback recording to: {filename}").format(
+                        filename=os.path.basename(fallback_ts)
+                    ),
                     False,
                 )
         except Exception as exc:
-            self._notify(f"Lỗi khi đóng gói tệp MP4: {exc}", True)
+            self._notify(_("Error packaging MP4 file: {error}").format(error=exc), True)
         finally:
             with self._lock:
                 self.state = STATE_IDLE

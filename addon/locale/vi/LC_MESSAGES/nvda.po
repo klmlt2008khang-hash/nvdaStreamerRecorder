@@ -1,6 +1,15 @@
+# Vietnamese translation for NVDA Streamer Video Recorder
+# Copyright (C) 2026 Nguyen Van Khang <k90421173@gmail.com>
+# This file is distributed under the same license as the nvdaStreamerRecorder package (GPL v2).
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: nvdaStreamerRecorder 1.0.0\n"
+"Project-Id-Version: nvdaStreamerRecorder 1.2.0\n"
+"Report-Msgid-Bugs-To: k90421173@gmail.com\n"
+"POT-Creation-Date: 2026-12-27 12:15+0700\n"
+"PO-Revision-Date: 2026-12-27 12:15+0700\n"
+"Last-Translator: Nguyen Van Khang <k90421173@gmail.com>\n"
+"Language-Team: Vietnamese <k90421173@gmail.com>\n"
 "Language: vi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -9,20 +18,722 @@ msgstr ""
 msgid "NVDA Streamer Recorder"
 msgstr "Quay Video Streamer NVDA"
 
-msgid "Quay Video Streamer (&NVDA+V)..."
-msgstr "Quay Video Streamer (&NVDA+V)..."
+msgid "NVDA Streamer Recorder (&NVDA+V)..."
+msgstr "Quay Video Streamer NVDA (&NVDA+V)..."
 
-msgid "Mở bảng điều khiển quay video màn hình và Webcam Streamer"
+msgid "Open the NVDA Streamer screen and webcam recording control hub"
 msgstr "Mở bảng điều khiển quay video màn hình và Webcam Streamer"
 
-msgid "Mở bảng điều khiển chức năng Quay Video & Webcam Streamer (ẩn khỏi video đang quay)"
-msgstr "Mở bảng điều khiển chức năng Quay Video & Webcam Streamer (ẩn khỏi video đang quay)"
+msgid "Activate NVDA Streamer single-key command layer (press NVDA+V then R, P, T, W, G, C, Z, K, M, A, N, O, S, U, F, B, H)"
+msgstr "Kích hoạt lớp phím đơn Quay Video Streamer (Ấn NVDA+V rồi ấn R, P, T, W, G, C, Z, K, M, A, N, O, S, U, F, B, H)"
 
-msgid "Bắt đầu hoặc Dừng quay video Streamer ngay lập tức"
-msgstr "Bắt đầu hoặc Dừng quay video Streamer ngay lập tức"
+msgid "Start or stop Streamer video recording immediately"
+msgstr "Bắt đầu hoặc dừng quay video Streamer ngay lập tức"
 
-msgid "Tạm dừng hoặc Tiếp tục phiên quay video hiện tại"
-msgstr "Tạm dừng hoặc Tiếp tục phiên quay video hiện tại"
+msgid "Pause or resume current Streamer video recording"
+msgstr "Tạm dừng hoặc tiếp tục phiên quay video Streamer hiện tại"
 
-msgid "Đọc thời lượng đang quay, trạng thái Webcam và chế độ tách tiếng NVDA"
-msgstr "Đọc thời lượng đang quay, trạng thái Webcam và chế độ tách tiếng NVDA"
+msgid "Report recording duration, physical webcam status, and NVDA audio isolation mode"
+msgstr "Đọc thời lượng đang quay, trạng thái Webcam vật lý và chế độ tách tiếng NVDA"
+
+msgid "Recorder layer: R stop, P pause, T time, Esc cancel"
+msgstr "Phím quay: R dừng, P tạm dừng, T thời gian, Esc hủy"
+
+msgid "Recorder layer: R start, W cam, K check cam, M mic, N NVDA isolation, U menu, H help"
+msgstr "Phím quay: R bắt đầu, W cam, K kiểm tra cam, M micro, N tách NVDA, U bảng menu, H trợ giúp"
+
+msgid "Unknown command key. Press NVDA+V then H to view the single-key list."
+msgstr "Phím lệnh không hợp lệ. Ấn NVDA+V rồi ấn H để xem danh sách phím đơn."
+
+msgid "Command execution error: {error}"
+msgstr "Lỗi thực thi phím lệnh: {error}"
+
+msgid "Command cancelled."
+msgstr "Đã hủy lệnh."
+
+msgid "Not currently in NVDA browse mode."
+msgstr "Hiện không ở trong chế độ duyệt web của NVDA."
+
+msgid "NVDA+V Shortcut Reference - NVDA Streamer Recorder v{version}"
+msgstr "Danh sách phím đơn NVDA+V - Quay Video Streamer NVDA v{version}"
+
+msgid ""
+"NVDA STREAMER VIDEO RECORDER v{version} — Founded by Nguyen Van Khang\n"
+"Official Support Email: k90421173@gmail.com\n"
+"\n"
+"SINGLE-KEY COMMANDS AFTER PRESSING NVDA+V:\n"
+"- R or Space: Start a new recording, or stop and save the MP4 file.\n"
+"- P: Pause or resume the current recording session.\n"
+"- T: Announce elapsed time, physical webcam name, and audio isolation mode.\n"
+"- W: Toggle the Streamer Webcam PiP overlay on or off.\n"
+"- G: Cycle webcam corner position (Bottom-Right, Bottom-Left, Top-Left, Top-Right).\n"
+"- C: Cycle webcam frame shape (Streamer Circle, Rounded 16:9, Flat 16:9).\n"
+"- Z: Cycle webcam overlay size (Compact 18%, Standard 24%, Large 32%).\n"
+"- K: Run spoken framing, privacy-shutter, and lighting check on the physical webcam.\n"
+"- M: Toggle microphone voiceover (disable Mic to record pure system audio only).\n"
+"- A: Toggle system audio capture (Video, Music, Browser, Games).\n"
+"- N: Cycle NVDA speech isolation (Headphones Standard / Speakers Max Ducking / Off).\n"
+"- O: Open the recorded videos output folder.\n"
+"- S: Open the Advanced Settings dialog.\n"
+"- U (or press NVDA+V twice): Open the arrow-navigable Studio Control Hub.\n"
+"- F: Auto-download and configure the FFmpeg encoder.\n"
+"- B: Toggle browser screen layout (original NVDA+V browse mode command).\n"
+"- H or F1: Open this browseable shortcut help window.\n"
+"- Esc: Exit the command layer.\n"
+"\n"
+"TIPS FOR 100% CLEAN SYSTEM AUDIO WITHOUT NVDA SPEECH:\n"
+"1. With NVDA isolation enabled (default), the add-on excludes NVDA at the Windows WASAPI kernel mixer,\n"
+"   preserving 100% of system video/music audio with zero NVDA speech in the MP4.\n"
+"2. If you use external speakers without headphones: select 'Speakers Max' mode (key N)\n"
+"   to auto-mute the microphone whenever NVDA speaks, or press M to mute the mic when not narrating.\n\n"
+"SUPPORT & LICENSE (GPL v2): Nguyen Van Khang — Email: k90421173@gmail.com"
+msgstr ""
+"QUAY VIDEO STREAMER NVDA v{version} — Sáng lập bởi Nguyễn Văn Khang\n"
+"Email trợ giúp chính thức: k90421173@gmail.com\n"
+"\n"
+"DANH SÁCH PHÍM LỆNH ĐƠN SAU KHI ẤN NVDA+V:\n"
+"- R hoặc Phím cách (Space): Bắt đầu quay mới / Dừng quay và lưu tệp MP4.\n"
+"- P: Tạm dừng hoặc tiếp tục phiên quay hiện tại.\n"
+"- T: Đọc thời lượng đã quay, tên Webcam vật lý và chế độ âm thanh.\n"
+"- W: Bật hoặc tắt góc Webcam Streamer.\n"
+"- G: Đổi vị trí góc đặt Webcam (Dưới-Phải, Dưới-Trái, Trên-Trái, Trên-Phải).\n"
+"- C: Đổi kiểu khung Webcam (Hình tròn Bubble, Chữ nhật bo góc 16:9, Chữ nhật phẳng).\n"
+"- Z: Đổi kích thước góc Webcam (Nhỏ 18%, Vừa 24%, Lớn 32%).\n"
+"- K: Kiểm tra góc mặt, nắp che riêng tư và độ sáng Webcam vật lý bằng giọng nói.\n"
+"- M: Bật hoặc tắt thu giọng nói từ Micro (Tắt Micro nếu chỉ muốn thu âm thanh gốc máy tính).\n"
+"- A: Bật hoặc tắt thu âm thanh máy tính (Video, Nhạc, Trình duyệt, Game).\n"
+"- N: Đổi chế độ chống lọt tiếng NVDA (Chuẩn Tai nghe / Tối đa cho Loa ngoài / Tắt).\n"
+"- O: Mở thư mục lưu video đã quay.\n"
+"- S: Mở hộp thoại Cài đặt chuyên sâu.\n"
+"- U (hoặc ấn NVDA+V hai lần): Mở bảng điều khiển dạng danh sách mũi tên Lên/Xuống.\n"
+"- F: Tự động tải và cấu hình bộ mã hóa FFmpeg.\n"
+"- B: Bật/tắt bố cục màn hình trình duyệt (chức năng NVDA+V gốc khi lướt web).\n"
+"- H hoặc F1: Mở bảng trợ giúp phím tắt này.\n"
+"- Esc: Thoát lớp phím lệnh.\n\n"
+"MẸO THU ÂM THANH MÁY TÍNH SẠCH 100% KHÔNG TIẾNG NVDA:\n"
+"1. Khi bật tách tiếng NVDA (mặc định), Add-on lọc bỏ tiếng NVDA ngay ở nhân Windows WASAPI,\n"
+"   giữ nguyên 100% âm thanh video/nhạc trên máy tính mà không hề có giọng đọc NVDA.\n"
+"2. Nếu bạn dùng Loa ngoài laptop (không đeo tai nghe): Hãy chọn chế độ 'Tối đa Loa ngoài' (phím N)\n"
+"   để Micro tự ngắt khi NVDA phát tiếng ra loa, hoặc ấn phím M tắt Micro nếu không thuyết minh.\n\n"
+"TRỢ GIÚP & BẢN QUYỀN (GPL v2): Nguyễn Văn Khang — Email: k90421173@gmail.com"
+
+msgid ""
+"FFmpeg video encoder is not installed on this PC.\n"
+"\n"
+"Would you like the add-on to automatically download and install it now (one-time setup)?"
+msgstr ""
+"Máy tính chưa có bộ mã hóa quay video FFmpeg.\n"
+"\n"
+"Bạn có muốn Add-on tự động tải và cài đặt ngay bây giờ không (chỉ cần tải 1 lần duy nhất)?"
+
+msgid "Install FFmpeg Recorder"
+msgstr "Cài đặt bộ quay FFmpeg"
+
+msgid "FFmpeg encoder is already downloading in the background, please wait."
+msgstr "Đang tải bộ mã hóa FFmpeg ở chế độ nền, vui lòng đợi giây lát."
+
+msgid "Starting automatic download of the official FFmpeg encoder. Progress will be announced by percentage."
+msgstr "Bắt đầu tải tự động bộ mã hóa FFmpeg chính thức. Tiến trình sẽ được đọc theo phần trăm."
+
+msgid "FFmpeg encoder installed successfully! You can start recording right away."
+msgstr "Đã cài đặt bộ mã hóa FFmpeg thành công! Bạn có thể bấm quay video ngay bây giờ."
+
+msgid "FFmpeg Installation Error"
+msgstr "Lỗi cài đặt FFmpeg"
+
+msgid "FFmpeg encoder is already installed and ready to record!"
+msgstr "Bộ mã hóa FFmpeg đã có sẵn và sẵn sàng quay video!"
+
+msgid "FFmpeg encoder is already installed and ready!"
+msgstr "Bộ mã hóa FFmpeg đã có sẵn và hoạt động tốt!"
+
+msgid "FFmpeg encoder is not installed. Press NVDA+V then F to auto-install."
+msgstr "Chưa có bộ mã hóa FFmpeg. Ấn NVDA+V rồi ấn F để cài tự động."
+
+msgid "FFmpeg is not installed yet. Click Auto-Install FFmpeg first."
+msgstr "Chưa có bộ mã hóa FFmpeg. Hãy bấm nút Tải tự động FFmpeg trước."
+
+msgid "FFmpeg is not installed yet. Install it first from the NVDA+V menu."
+msgstr "Chưa cài đặt bộ mã hóa FFmpeg. Hãy cài đặt trong menu NVDA+V trước."
+
+msgid "FFmpeg encoder was not found. Press NVDA+V then F to install FFmpeg automatically."
+msgstr "Chưa tìm thấy bộ mã hóa FFmpeg. Hãy nhấn NVDA+V rồi ấn F để cài đặt tự động FFmpeg."
+
+msgid "FFmpeg was not found to scan devices. Please install FFmpeg first."
+msgstr "Chưa tìm thấy FFmpeg để quét thiết bị. Hãy cài đặt FFmpeg trước."
+
+msgid "FFmpeg was not found to resume recording."
+msgstr "Không tìm thấy FFmpeg để tiếp tục quay."
+
+msgid "Please press F to install FFmpeg before checking the webcam."
+msgstr "Vui lòng nhấn F để cài đặt bộ mã hóa FFmpeg trước khi kiểm tra Webcam."
+
+msgid "Downloading FFmpeg encoder: {pct}%"
+msgstr "Đang tải bộ quay FFmpeg: {pct}%"
+
+msgid "Unable to automatically download FFmpeg ({error}). Please check your internet connection."
+msgstr "Không thể tải tự động FFmpeg ({error}). Vui lòng kiểm tra kết nối mạng."
+
+msgid "Extracting FFmpeg encoder..."
+msgstr "Đang giải nén bộ mã hóa FFmpeg..."
+
+msgid "Downloaded archive does not contain a valid ffmpeg.exe."
+msgstr "Tệp tải về không chứa ffmpeg.exe hợp lệ."
+
+msgid "Error installing FFmpeg: {error}"
+msgstr "Lỗi khi cài đặt FFmpeg: {error}"
+
+msgid "Bottom-right corner"
+msgstr "Góc dưới bên phải"
+
+msgid "Bottom-left corner"
+msgstr "Góc dưới bên trái"
+
+msgid "Top-right corner"
+msgstr "Góc trên bên phải"
+
+msgid "Top-left corner"
+msgstr "Góc trên bên trái"
+
+msgid "Streamer circle (Bubble)"
+msgstr "Hình tròn Streamer (Bubble)"
+
+msgid "Rounded rectangle (16:9)"
+msgstr "Hình chữ nhật bo góc (16:9)"
+
+msgid "Flat rectangle (16:9)"
+msgstr "Hình chữ nhật viền phẳng (16:9)"
+
+msgid "Compact (18%)"
+msgstr "Nhỏ gọn (18%)"
+
+msgid "Standard Streamer (24%)"
+msgstr "Vừa chuẩn Streamer (24%)"
+
+msgid "Large & bold (32%)"
+msgstr "Lớn rõ nét (32%)"
+
+msgid "Neon Cyan"
+msgstr "Xanh Cyan Neon"
+
+msgid "Live Stream Red"
+msgstr "Đỏ Live Stream"
+
+msgid "Golden Yellow"
+msgstr "Vàng Hoàng Kim"
+
+msgid "Pure White"
+msgstr "Trắng Tinh"
+
+msgid "Vibrant Green"
+msgstr "Xanh Lá Nổi Bật"
+
+msgid "No border"
+msgstr "Không viền"
+
+msgid "Balanced (Lightweight, smaller files)"
+msgstr "Tiêu chuẩn (Nhẹ máy, tiết kiệm dung lượng)"
+
+msgid "High Full HD (Sharp - Recommended)"
+msgstr "Cao Full HD (Sắc nét - Khuyên dùng)"
+
+msgid "Ultra Studio (Maximum quality)"
+msgstr "Siêu nét Studio (Chất lượng tối đa)"
+
+msgid "Audio & NVDA Speech Isolation"
+msgstr "Âm thanh & Tách sạch tiếng đọc NVDA"
+
+msgid "Exclude 100% of NVDA speech from system audio (Windows WASAPI Process Loopback)"
+msgstr "Tách sạch 100% tiếng đọc NVDA khỏi âm thanh máy tính (Nhân Windows WASAPI Process Loopback)"
+
+msgid "Speakers mode without headphones (Auto-mute microphone while NVDA speaks)"
+msgstr "Dùng Loa ngoài không đeo tai nghe (Tự ngắt Micro khi NVDA phát tiếng ra loa ngoài)"
+
+msgid "Record system audio (Video, Music, YouTube, Browser, Games, Online Meetings)"
+msgstr "Thu âm thanh máy tính (Video, Nhạc, YouTube, Trình duyệt, Game, Họp trực tuyến)"
+
+msgid "Record microphone voiceover (Uncheck to record pure system audio only)"
+msgstr "Thu giọng nói thuyết minh từ Micro (Bỏ tích nếu chỉ muốn thu âm thanh gốc của máy tính)"
+
+msgid "&Microphone device:"
+msgstr "Thiết bị &Micro:"
+
+msgid "System audio volume (%):"
+msgstr "Âm lượng máy tính (%):"
+
+msgid "Microphone gain (%):"
+msgstr "Khuếch đại Micro (%):"
+
+msgid "Low-frequency rumble filter & peak limiter for microphone"
+msgstr "Lọc ù nền tần số thấp & chống vỡ tiếng Micro (Limiter)"
+
+msgid "Streamer Webcam Overlay (Picture-in-Picture)"
+msgstr "Góc Webcam Streamer (Hình lồng hình PiP)"
+
+msgid "Show Streamer Webcam overlay on recorded video"
+msgstr "Hiển thị góc Webcam Streamer trên màn hình quay"
+
+msgid "Select &webcam:"
+msgstr "Chọn &Webcam:"
+
+msgid "Rescan Cameras && Microphones"
+msgstr "Quét lại Cam && Mic"
+
+msgid "Webcam &position:"
+msgstr "&Vị trí góc Cam:"
+
+msgid "Webcam &frame shape:"
+msgstr "&Kiểu khung Cam:"
+
+msgid "Overlay size:"
+msgstr "Kích thước:"
+
+msgid "Border color:"
+msgstr "Màu viền:"
+
+msgid "Mirror webcam horizontally (natural view)"
+msgstr "Lật gương Webcam tự nhiên (Mirror)"
+
+msgid "Check Webcam Framing && Lighting by Speech"
+msgstr "Kiểm tra góc mặt && độ sáng Webcam bằng giọng nói"
+
+msgid "Video Quality, Output Folder & FFmpeg"
+msgstr "Chất lượng Video, Thư mục Lưu & FFmpeg"
+
+msgid "Video quality:"
+msgstr "Chất lượng:"
+
+msgid "Frame rate (FPS):"
+msgstr "Tốc độ khung hình (FPS):"
+
+msgid "{fps} FPS"
+msgstr "{fps} FPS"
+
+msgid "Use GPU hardware encoder automatically (NVIDIA / Intel / AMD) when available"
+msgstr "Tự động dùng bộ mã hóa phần cứng GPU (NVIDIA / Intel / AMD) nếu có"
+
+msgid "Hide NVDA+V control dialogs completely from captured video"
+msgstr "Ẩn hoàn toàn bảng điều khiển NVDA+V khỏi khung hình video khi đang quay"
+
+msgid "Pre-recording countdown (seconds):"
+msgstr "Đếm ngược trước khi quay (giây):"
+
+msgid "Play short confirmation beeps (excluded from video)"
+msgstr "Phát âm báo bíp ngắn (không lọt vào video)"
+
+msgid "Output folder:"
+msgstr "Thư mục lưu:"
+
+msgid "Browse..."
+msgstr "Chọn thư mục..."
+
+msgid "Ready ({path})"
+msgstr "Đã sẵn sàng ({path})"
+
+msgid "Not installed — Click the button to download automatically"
+msgstr "Chưa cài đặt — Bấm nút bên cạnh để tải tự động"
+
+msgid "FFmpeg encoder: {status}"
+msgstr "Bộ mã hóa FFmpeg: {status}"
+
+msgid "Auto-Install / Check FFmpeg"
+msgstr "Tải / Kiểm tra FFmpeg tự động"
+
+msgid "Windows default microphone (WASAPI Auto - Recommended)"
+msgstr "Micro mặc định của Windows (WASAPI Tự động - Khuyên dùng)"
+
+msgid "DirectShow: {name}"
+msgstr "DirectShow: {name}"
+
+msgid "Auto-prioritize physical webcam ({name})"
+msgstr "Tự động ưu tiên Webcam vật lý ({name})"
+
+msgid "Auto-select physical webcam (No camera detected yet)"
+msgstr "Tự động chọn Webcam vật lý (Hiện chưa phát hiện Camera)"
+
+msgid "Physical Webcam"
+msgstr "Webcam vật lý"
+
+msgid "Virtual Camera"
+msgstr "Camera ảo"
+
+msgid "Scanning webcam and microphone devices..."
+msgstr "Đang quét thiết bị Webcam và Micro..."
+
+msgid "Found {count} webcam(s): {names}."
+msgstr "Đã quét thấy {count} Webcam: {names}."
+
+msgid "No active physical webcam was found on Windows."
+msgstr "Chưa tìm thấy Webcam vật lý nào đang bật trên Windows."
+
+msgid "Select folder to save recorded videos"
+msgstr "Chọn thư mục lưu video đã quay"
+
+msgid "FFmpeg encoder: Ready ({path})"
+msgstr "Bộ mã hóa FFmpeg: Đã sẵn sàng ({path})"
+
+msgid "FFmpeg encoder: Installed successfully!"
+msgstr "Bộ mã hóa FFmpeg: Đã cài đặt thành công!"
+
+msgid "Capturing test frames to check framing and lighting, please hold still for 1 second..."
+msgstr "Đang chụp thử và kiểm tra góc mặt, độ sáng Webcam vật lý, vui lòng giữ nguyên 1 giây..."
+
+msgid "Checking physical webcam framing and lighting, please hold still for 1 second..."
+msgstr "Đang kiểm tra góc mặt và ánh sáng Webcam vật lý, vui lòng giữ nguyên trong 1 giây..."
+
+msgid "Advanced Settings - NVDA Streamer Video Recorder v{version}"
+msgstr "Cài đặt chuyên sâu - Quay Video Streamer NVDA v{version}"
+
+msgid "NVDA Streamer Recorder settings saved."
+msgstr "Đã lưu cài đặt Quay Video Streamer NVDA."
+
+msgid "NVDA Streamer Studio v{version} (NVDA+V)"
+msgstr "Bảng Điều Khiển Studio Streamer NVDA v{version} (NVDA+V)"
+
+msgid "Select an action (Up/Down arrows then Enter, or press the shortcut key in brackets):"
+msgstr "Chọn chức năng (Mũi tên Lên/Xuống rồi Enter, hoặc gõ phím tắt trong ngoặc vuông):"
+
+msgid "Close (Esc)"
+msgstr "Đóng (Esc)"
+
+msgid "RECORDING"
+msgstr "ĐANG QUAY"
+
+msgid "PAUSED"
+msgstr "TẠM DỪNG"
+
+msgid "NVDA Streamer Studio - {prefix} ({elapsed})"
+msgstr "Studio Streamer NVDA - {prefix} ({elapsed})"
+
+msgid "Status: {prefix} — Elapsed: {elapsed}"
+msgstr "Trạng thái: {prefix} — Thời lượng: {elapsed}"
+
+msgid "RECORDING ({elapsed}) — {audio}"
+msgstr "ĐANG QUAY ({elapsed}) — {audio}"
+
+msgid "PAUSED ({elapsed})"
+msgstr "ĐANG TẠM DỪNG ({elapsed})"
+
+msgid "Finalizing and saving MP4 video..."
+msgstr "Đang lưu tệp video MP4..."
+
+msgid "Ready to record"
+msgstr "Sẵn sàng quay video mới"
+
+msgid "NVDA Streamer Studio - {status}"
+msgstr "Studio Streamer NVDA - {status}"
+
+msgid "Status: {status}"
+msgstr "Trạng thái: {status}"
+
+msgid "[F] Auto-Install FFmpeg Encoder (Missing - Press Enter to download once)"
+msgstr "[F] Cài đặt tự động bộ mã hóa FFmpeg (Chưa có - Bấm Enter để tải ngay 1 lần)"
+
+msgid "[R] Stop Recording & Save MP4 Video ({elapsed})"
+msgstr "[R] Dừng quay và Lưu video MP4 ({elapsed})"
+
+msgid "[P] Pause Recording"
+msgstr "[P] Tạm dừng quay video"
+
+msgid "[P] Resume Recording"
+msgstr "[P] Tiếp tục quay video"
+
+msgid "[R] Start New Recording Now (Screen + Webcam + Clean System Audio)"
+msgstr "[R] Bắt đầu quay video mới ngay (Màn hình + Webcam + Âm thanh máy tính sạch)"
+
+msgid "ON — {cam_name} ({shape}, {corner})"
+msgstr "Đang BẬT — {cam_name} ({shape}, {corner})"
+
+msgid "ON — No physical webcam detected ({shape}, {corner})"
+msgstr "Đang BẬT — Chưa thấy Webcam vật lý ({shape}, {corner})"
+
+msgid "OFF"
+msgstr "Đang TẮT"
+
+msgid "[W] Streamer Webcam Overlay: {state}"
+msgstr "[W] Góc Webcam Streamer: {state}"
+
+msgid "[G] Cycle Webcam Position (Current: {corner})"
+msgstr "[G] Đổi góc đặt Webcam (Hiện tại: {corner})"
+
+msgid "[C] Cycle Webcam Frame Shape (Current: {shape})"
+msgstr "[C] Đổi kiểu khung Webcam (Hiện tại: {shape})"
+
+msgid "[Z] Cycle Webcam Overlay Size (Current: {size})"
+msgstr "[Z] Đổi kích thước góc Webcam (Hiện tại: {size})"
+
+msgid "[K] Check Webcam Framing & Room Lighting by Speech"
+msgstr "[K] Kiểm tra góc mặt & ánh sáng Webcam vật lý bằng giọng nói"
+
+msgid "ON ({vol}%)"
+msgstr "Đang BẬT ({vol}%)"
+
+msgid "[A] System Audio Capture (Video, Music, Games): {state}"
+msgstr "[A] Thu âm thanh máy tính (Video, Nhạc, Game): {state}"
+
+msgid "OFF (System audio only)"
+msgstr "Đang TẮT (Chỉ thu âm thanh gốc máy tính)"
+
+msgid "[M] Microphone Voiceover Capture: {state}"
+msgstr "[M] Thu giọng nói Micro: {state}"
+
+msgid "Speakers Max (Kernel isolation + Auto-mute mic while NVDA speaks)"
+msgstr "BẬT Tối đa Loa ngoài (Tách nhân Windows + Tự ngắt Micro khi NVDA đọc)"
+
+msgid "Headphones Standard (100% NVDA speech excluded from system audio)"
+msgstr "BẬT Chuẩn Tai nghe (Tách sạch 100% tiếng NVDA khỏi âm thanh máy tính)"
+
+msgid "OFF (NVDA speech will be recorded)"
+msgstr "Đang TẮT (Sẽ thu cả tiếng NVDA vào video)"
+
+msgid "[N] NVDA Speech Isolation Mode: {mode}"
+msgstr "[N] Chế độ chống lọt tiếng NVDA: {mode}"
+
+msgid "[O] Open Recorded Videos Folder"
+msgstr "[O] Mở thư mục chứa các video đã quay"
+
+msgid "[S] Advanced Settings (Quality, FPS, Webcam, Mic, FFmpeg...)"
+msgstr "[S] Cài đặt chuyên sâu (Chất lượng, FPS, Chọn Cam/Mic, FFmpeg...)"
+
+msgid "[B] Toggle Browse Mode Screen Layout (Default NVDA+V command)"
+msgstr "[B] Chuyển bố cục màn hình trình duyệt (Chức năng NVDA+V mặc định)"
+
+msgid "Streamer Webcam overlay enabled."
+msgstr "Đã bật góc Webcam Streamer."
+
+msgid "Streamer Webcam overlay enabled ({cam_name})."
+msgstr "Đã bật góc Webcam Streamer ({cam_name})."
+
+msgid "Streamer Webcam overlay disabled."
+msgstr "Đã tắt góc Webcam Streamer."
+
+msgid "Webcam position: {corner}."
+msgstr "Vị trí Webcam: {corner}."
+
+msgid "Webcam position set to {corner}."
+msgstr "Đã chuyển vị trí Webcam sang {corner}."
+
+msgid "Webcam frame shape: {shape}."
+msgstr "Kiểu khung Webcam: {shape}."
+
+msgid "Webcam frame shape set to {shape}."
+msgstr "Đã đổi khung Webcam sang {shape}."
+
+msgid "Webcam overlay size: {size}."
+msgstr "Kích thước Webcam: {size}."
+
+msgid "Webcam overlay size set to {size}."
+msgstr "Đã đổi kích thước Webcam sang {size}."
+
+msgid "Webcam framing check is only available before starting a recording."
+msgstr "Chỉ kiểm tra thử góc mặt khi chưa bắt đầu quay."
+
+msgid "System audio capture enabled."
+msgstr "Đã bật thu âm thanh máy tính."
+
+msgid "System audio capture disabled."
+msgstr "Đã tắt thu âm thanh máy tính."
+
+msgid "Microphone voiceover enabled."
+msgstr "Đã bật thu giọng nói Micro."
+
+msgid "Microphone disabled (System audio only)."
+msgstr "Đã tắt thu Micro (Chỉ thu âm thanh gốc máy tính)."
+
+msgid "Speakers Max mode: NVDA excluded at kernel level and microphone auto-muted while NVDA speaks."
+msgstr "Chế độ tối đa Loa ngoài: Tách sạch NVDA khỏi máy tính và tự ngắt Micro khi NVDA đọc ra loa."
+
+msgid "NVDA speech isolation off: NVDA speech will be included in the video."
+msgstr "Đã tắt lọc tiếng NVDA: Video sẽ thu cả giọng đọc màn hình NVDA."
+
+msgid "Headphones Standard mode: 100% of NVDA speech excluded from system audio."
+msgstr "Chế độ chuẩn Tai nghe: Tách sạch 100% tiếng NVDA khỏi âm thanh máy tính."
+
+msgid "Opened recordings folder: {folder}"
+msgstr "Đã mở thư mục lưu video: {folder}"
+
+msgid "Unable to open folder: {error}"
+msgstr "Không mở được thư mục: {error}"
+
+msgid "Not active"
+msgstr "Chưa kích hoạt"
+
+msgid "Off"
+msgstr "Tắt"
+
+msgid "Ready ({cam_name})"
+msgstr "Sẵn sàng ({cam_name})"
+
+msgid "Scanning or no webcam detected"
+msgstr "Đang quét hoặc chưa thấy Webcam"
+
+msgid "Ready to record. Webcam: {cam_note}. Press NVDA+V then R, or press NVDA+Shift+V to start."
+msgstr "Sẵn sàng quay. Webcam: {cam_note}. Nhấn NVDA+V rồi R để quay ngay, hoặc NVDA+Shift+V."
+
+msgid "Status: Countdown in progress."
+msgstr "Trạng thái: Đang đếm ngược chuẩn bị quay."
+
+msgid "Status: Paused at {elapsed}. Webcam: {webcam}. Audio: {audio}."
+msgstr "Trạng thái: Đang tạm dừng ở {elapsed}. Webcam: {webcam}. Âm thanh: {audio}."
+
+msgid "Status: Finalizing and saving MP4 video file..."
+msgstr "Trạng thái: Đang đóng gói và lưu tệp video MP4..."
+
+msgid "Recording video: {elapsed}. Webcam: {webcam}. Audio: {audio}."
+msgstr "Đang quay video: {elapsed}. Webcam: {webcam}. Âm thanh: {audio}."
+
+msgid "A recording session is already in progress."
+msgstr "Hiện đang trong phiên quay video rồi."
+
+msgid "Recording starts in {seconds} seconds..."
+msgstr "Chuẩn bị quay sau {seconds} giây..."
+
+msgid "Recording countdown cancelled."
+msgstr "Đã hủy đếm ngược quay video."
+
+msgid "Unable to start recording: {error}"
+msgstr "Không thể bắt đầu quay: {error}"
+
+msgid "Recording started! Webcam: {webcam}. Audio: {audio}."
+msgstr "Đã bắt đầu quay video! Webcam: {webcam}. Âm thanh: {audio}."
+
+msgid "Failed to initialize recording session: {error}"
+msgstr "Lỗi khởi tạo phiên quay: {error}"
+
+msgid "On ({cam_name}, {shape}, {corner})"
+msgstr "Bật ({cam_name}, {shape}, {corner})"
+
+msgid "No physical webcam found (Full screen only)"
+msgstr "Không tìm thấy Webcam vật lý (Quay toàn màn hình)"
+
+msgid "Webcam overlay off"
+msgstr "Tắt góc Cam"
+
+msgid "Clean system audio (100% NVDA speech excluded)"
+msgstr "Âm thanh máy tính sạch 100% không tiếng NVDA"
+
+msgid "System audio (NVDA speech auto-gated)"
+msgstr "Âm thanh máy tính tự ngắt tiếng NVDA"
+
+msgid "Full system audio"
+msgstr "Thu toàn bộ âm thanh máy tính"
+
+msgid "No active speaker output device"
+msgstr "Không có thiết bị loa đầu ra"
+
+msgid "System audio unavailable ({error})"
+msgstr "Không thu được âm thanh máy ({error})"
+
+msgid "Microphone (Speakers anti-echo ducking)"
+msgstr "Micro chống vọng Loa ngoài"
+
+msgid "Microphone on"
+msgstr "Micro bật"
+
+msgid "Microphone {name}"
+msgstr "Micro {name}"
+
+msgid "Audio muted"
+msgstr "Không thu âm"
+
+msgid "Webcam ({cam_name}) is busy in another app or unresponsive; switching to screen-only recording."
+msgstr "Webcam ({cam_name}) đang bận bởi ứng dụng khác hoặc không phản hồi, chuyển sang quay màn hình không góc Cam."
+
+msgid "Encoder stopped unexpectedly; recovering and saving recorded video..."
+msgstr "Bộ mã hóa dừng đột ngột, đang tự động cứu và lưu video đã quay..."
+
+msgid "Pause or resume is only available during an active recording."
+msgstr "Chỉ có thể tạm dừng hoặc tiếp tục khi đang trong phiên quay video."
+
+msgid "Recording paused at {elapsed}. Press NVDA+Alt+V or open NVDA+V to resume."
+msgstr "Đã tạm dừng quay tại {elapsed}. Nhấn NVDA+Alt+V hoặc mở NVDA+V để tiếp tục."
+
+msgid "Recording resumed!"
+msgstr "Đã tiếp tục quay video!"
+
+msgid "Unable to resume recording: {error}"
+msgstr "Không thể tiếp tục quay: {error}"
+
+msgid "No recording session is currently active."
+msgstr "Hiện không có phiên quay video nào đang chạy."
+
+msgid "Finalizing and saving MP4 video file..."
+msgstr "Đang hoàn tất và lưu tệp video MP4..."
+
+msgid "No valid video data was captured to save."
+msgstr "Không có dữ liệu video hợp lệ để lưu."
+
+msgid "Video saved successfully: {filename}"
+msgstr "Đã lưu video thành công: {filename}"
+
+msgid "Saved fallback recording to: {filename}"
+msgstr "Đã lưu bản ghi an toàn tại: {filename}"
+
+msgid "Error packaging MP4 file: {error}"
+msgstr "Lỗi khi đóng gói tệp MP4: {error}"
+
+msgid "Unable to read image frames from webcam."
+msgstr "Không đọc được dữ liệu hình ảnh từ Webcam."
+
+msgid "Warning ({cam_name}): Frame is completely dark (brightness below 4%). Check whether your webcam privacy shutter is closed or turn on room lighting."
+msgstr "Cảnh báo ({cam_name}): Khung hình đang tối đen (độ sáng dưới 4%). Hãy kiểm tra xem nắp gạt che riêng tư trên Webcam có đang đóng không hoặc bật thêm đèn."
+
+msgid "Lighting is dim ({pct}%). Adding front lighting will improve clarity."
+msgstr "Ánh sáng hơi tối ({pct}%), nên bật thêm đèn trước mặt để hình ảnh rõ nét hơn."
+
+msgid "Lighting is overexposed ({pct}%). Avoid sitting directly in front of bright sunlight."
+msgstr "Ánh sáng đang bị chói lóa ({pct}%), hãy tránh ngồi quay lưng trực tiếp vào cửa sổ nắng gắt."
+
+msgid "Lighting is well balanced ({pct}%)."
+msgstr "Ánh sáng rất tốt ({pct}%)."
+
+msgid "Image is steady. Tilt your head slightly and run the check again to confirm face centering."
+msgstr "Khung hình ổn định. Bạn có thể hơi nghiêng nhẹ đầu rồi bấm kiểm tra lại để xác định chính xác tâm khuôn mặt."
+
+msgid "horizontally centered"
+msgstr "chính giữa theo chiều ngang"
+
+msgid "slightly off-center horizontally; shift slightly toward the center"
+msgstr "hơi lệch sang một bên, hãy dịch nhẹ vào giữa màn hình"
+
+msgid "good vertical height"
+msgstr "tầm cao vừa đẹp"
+
+msgid "head is close to the top edge; tilt the screen slightly down"
+msgstr "đầu hơi sát mép trên camera, hãy hạ nhẹ góc màn hình xuống"
+
+msgid "framing is low near the bottom edge; tilt the camera slightly up"
+msgstr "hình hơi thấp gần mép dưới, hãy nâng nhẹ góc camera lên"
+
+msgid "You are well-centered inside the Streamer webcam frame!"
+msgstr "Vị trí ngồi đã cân đối ngay chính giữa khung hình Streamer!"
+
+msgid "Framing: {horiz}, {vert}."
+msgstr "Vị trí khung hình: {horiz}, {vert}."
+
+msgid "{cam_name} is active and working! {light_msg} {pos_msg}"
+msgstr "Đã nhận {cam_name} hoạt động tốt! {light_msg} {pos_msg}"
+
+msgid "No physical webcam was found via Windows DirectShow. Check your keyboard camera switch or Windows Settings > Privacy > Camera permissions."
+msgstr "Không tìm thấy Webcam vật lý nào trên Windows DirectShow. Hãy kiểm tra nút bật Camera trên bàn phím hoặc quyền Camera trong Windows Settings > Privacy > Camera."
+
+msgid "Webcam ({cam_name}) took too long to respond. Check the cable or close apps currently using the camera."
+msgstr "Webcam ({cam_name}) phản hồi quá lâu. Vui lòng kiểm tra dây cáp hoặc khởi động lại ứng dụng đang giữ Camera."
+
+msgid "Detected {cam_name}, but could not open the video stream. Another app (such as Zoom, Teams, Camera, or a browser) may be using it exclusively."
+msgstr "Đã tìm thấy {cam_name} nhưng không thể mở hình ảnh. Có thể ứng dụng khác (như Zoom, Teams, Camera, trình duyệt) đang chiếm độc quyền Webcam."
+
+msgid "WASAPI requires Windows."
+msgstr "WASAPI yêu cầu hệ điều hành Windows."
+
+msgid "Timed out initializing WASAPI audio interface."
+msgstr "Hết thời gian chờ khi khởi tạo giao diện âm thanh WASAPI."
+
+msgid "No active Windows audio endpoint available."
+msgstr "Không tìm thấy thiết bị âm thanh đầu ra/đầu vào Windows nào đang hoạt động."
+
+msgid "IAudioClient initialization failed (hr=0x{hr})."
+msgstr "Khởi tạo IAudioClient thất bại (hr=0x{hr})."
+
+msgid "CreateNamedPipeW failed."
+msgstr "Khởi tạo kênh ống dẫn CreateNamedPipeW thất bại."
